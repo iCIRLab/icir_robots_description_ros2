@@ -1,0 +1,19 @@
+<mujoco>
+	<worldbody>
+		<!-- Measurement points of the cleanroom (world frame = map frame of
+		     icir_navigation/maps/cleanroom/cleanroom_map.yaml), for the mode 106 arm reach.
+		     Data only: no MuJoCo scene includes this file. The launch reads the sites and passes
+		     their names and positions to the controller; RViz shows them on /ns1/meas_markers.
+
+		     Each point sits at a seam between two tools that face the N2 / N3 aisles, the narrowest
+		     aisles the robot drives (2.16 m between tool faces). It sticks out 0.35 m from the tool
+		     face into the aisle (like a valve or fitting), because Nav2 keeps the robot centre at
+		     least 0.63 m from the tools and the arm reaches 0.75 m (meas_reach_radius) from
+		     panda_link0. One point per aisle: the robot reaches it when it drives through the aisle
+		     on the middle or on the point's side, not when it keeps to the far side.
+		     z = 0.40 is arm height (robot ground is z = -0.25). -->
+		<site name="meas_n2_sputter_ebeam"  pos="2.53 4.00 0.40"/>   <!-- Sputter | E-beam seam, east side of N2 aisle (face x = 2.88) -->
+		<site name="meas_n3_rie_drie"       pos="9.93 3.80 0.40"/>   <!-- RIE | DRIE seam, east side of N3 aisle (face x = 10.28) -->
+		<site name="meas_chase1_s_door"     pos="5.50 -1.00 0.40"/>  <!-- main corridor, in front of the south chase 1 door (chase front y = -1.25) -->
+	</worldbody>
+</mujoco>
