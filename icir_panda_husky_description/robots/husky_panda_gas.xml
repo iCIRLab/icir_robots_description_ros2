@@ -135,11 +135,10 @@
     </worldbody>
 	
     <actuator>
-        <!-- wheel velocity actuators (like the real Husky motor driver): ctrl = wheel speed [rad/s] -->
-        <velocity name="f_l" joint="f_l_drive_hinge" gear="1" kv="200" forcelimited="true" forcerange="-80 80"/>
-        <velocity name="f_r" joint="f_r_drive_hinge" gear="1" kv="200" forcelimited="true" forcerange="-80 80"/>
-        <velocity name="l_l" joint="r_l_drive_hinge" gear="1" kv="200" forcelimited="true" forcerange="-80 80"/>
-        <velocity name="l_r" joint="r_r_drive_hinge" gear="1" kv="200" forcelimited="true" forcerange="-80 80"/>
+        <motor name="f_l" joint="f_l_drive_hinge"/>
+        <motor name="f_r" joint="f_r_drive_hinge"/>
+        <motor name="l_l" joint="r_l_drive_hinge"/>
+        <motor name="l_r" joint="r_r_drive_hinge"/>
         <motor name="panda_joint1_Motor" joint="panda_joint1"/>
         <motor name="panda_joint2_Motor" joint="panda_joint2"/>
         <motor name="panda_joint3_Motor" joint="panda_joint3"/>
