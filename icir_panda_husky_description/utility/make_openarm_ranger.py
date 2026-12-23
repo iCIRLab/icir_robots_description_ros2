@@ -19,7 +19,8 @@ Ranger Mini 3.0 (4륜 조향+구동):
 upstream:
   https://github.com/enactic/openarm_mujoco   v2/   (36ce7ab, 2026-11-24, Apache-2.0)
   https://github.com/agilexrobotics/ugv_gazebo_sim  ranger_mini/ranger_mini_v3_gazebo/xacro/ranger_mini.urdf (49e93b4)
-  Ranger 는 치수(조향 축 자리, 바퀴 반지름/높이, 몸통 상자)와 질량만 쓴다. 메시(dae 38MB)는 안 가져오고 상자/원기둥으로 그린다.
+  Ranger 는 URDF 에서 치수(조향 축 자리, 바퀴 반지름/높이, 몸통 상자)와 질량을 쓴다. 겉모습은 공식 메시(dae)를
+  utility/dae_to_stl.py 로 STL 로 바꿔 둔 meshes/ranger/ 를 쓰고, 충돌은 상자/원기둥이다.
   (2026-12-05 까지 Tracer 2.0 판도 있었다 - git 기록 참고)
 
 판다 허스키 씬과 같게 맞춘 것 (컨트롤러/플러그인이 이름과 순서로 읽는다):
