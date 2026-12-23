@@ -1,0 +1,73 @@
+<!-- 촉진 씬 공통: 시뮬 옵션, 바닥, 랫풀다운 의자/머신(rack_cam), 조명.
+     로봇만 다른 두 씬(mujoco_simulation_phri.xml 판다+허스키, mujoco_simulation_phri_openarm_ranger.xml OpenArm+Ranger)이 include 한다.
+     로봇과 사람을 먼저 include 해야 qpos 순서(로봇 -> 사람)가 컨트롤러 인덱스와 맞는다. -->
+<mujoco>
+	<option noslip_iterations="70" />
+	<size njmax="8000" nconmax="4000"/>
+	<!-- 모델 통계를 사람이 들어오기 전 값으로 못박는다.
+	     MuJoCo 뷰어가 마우스로 미는 힘은 meanmass/meaninertia 에 비례해 스케일된다.
+	     SMPL-X 뼈 52개(전부 가볍다)가 씬에 들어오면서 meanmass 5.41 -> 2.39,
+	     meaninertia 16.0 -> 3.31 로 떨어졌고, 그만큼 같은 드래그가 약해졌다.
+	     사람을 구경만 시키려고 넣었는데 로봇을 끄는 손맛이 바뀌면 안 된다. -->
+	<statistic meanmass="5.41" meaninertia="16.0"/>
+	<option timestep="0.001"/>
+	
+	<asset>
+		<texture name="floor_tex" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 .2 .3" width="100" height="100" />
+		<material name="floor_material" texture="floor_tex" texuniform="true" />
+	</asset>
+	<visual>
+        <map force="0.1"/>
+        <!-- 오프스크린 버퍼 기본값은 640x480이다. 손목 카메라를 848x480(D455 뎁스
+             해상도)으로 두면 그 버퍼를 넘어 렌더가 거부된다. -->
+        <global offwidth="848" offheight="480"/>
+    </visual>
+	
+    
+	<default>
+        <default class ="viz">
+            <geom contype="0" conaffinity="0" group="1" type="mesh" rgba=".6 .6 .7 1" />
+        </default>
+        <default class="cls">
+            <geom group="2" rgba="0.79216 0.81961 0.93333 0.5"/>
+        </default>
+    </default>
+	
+	
+
+	<worldbody>		
+		<geom name="ground" type="plane" size="5 8 1" pos="0 0 -0.25"  material="floor_material" condim="6"/>
+
+		<!-- 랫풀다운 의자. 원점이 앉는 면(윗면) 한가운데이고, PersonMotionPlugin 이 mocap 으로
+		     옮긴다(랫풀다운: latpulldown_motion_poses.hpp 의 kLatPulldownSeat + root_offset).
+		     기둥 길이 0.394 는 그 표의 의자 높이다 - make_smplx_humanoid.py 로 자세를 바꾸면 같이 본다.
+		     충돌 없음: 사람은 qpos 재생이라 의자가 받칠 필요가 없고, 로봇과 부딪혀 허스키를 밀면 안 된다. -->
+		<body name="lat_seat" mocap="true" pos="0 0 -5">
+			<geom type="box" size="0.24 0.18 0.03" pos="0 0 -0.03" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>
+			<geom type="cylinder" fromto="0 0 -0.06 0 0 -0.394" size="0.04" rgba="0.5 0.5 0.55 1" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.25 0.2 0.01" pos="0 0 -0.384" rgba="0.5 0.5 0.55 1" contype="0" conaffinity="0"/>
+			<!-- 랫풀다운 머신 몸체 (2026-11-03). 의자에 붙여 같이 옮긴다(이 body 원점 = 의자 윗면, 바닥은 z=-0.394).
+			     실제 머신을 짐작으로 그렸다: 사람 앞(+x) 기둥과 웨이트 스택, 머리 위로 뒤까지 뻗은 윗팔(도르래 자리),
+			     허벅지 패드. 바와 케이블은 사람 손 움직임과 맞출 수 없어 뺐다. 전부 겉모습만(충돌 없음). -->
+			<geom type="box" size="0.45 0.30 0.012" pos="0.30 0 -0.382" rgba="0.25 0.25 0.27 1" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.04 0.06 1.10" pos="0.68 0 0.70" rgba="0.25 0.25 0.27 1" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.08 0.14 0.35" pos="0.80 0 -0.03" rgba="0.12 0.12 0.12 1" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.42 0.04 0.04" pos="0.30 0 1.80" rgba="0.25 0.25 0.27 1" contype="0" conaffinity="0"/>
+			<geom type="cylinder" fromto="-0.10 -0.03 1.74 -0.10 0.03 1.74" size="0.05" rgba="0.6 0.6 0.6 1" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.03 0.03 0.13" pos="0.40 0 0.10" rgba="0.25 0.25 0.27 1" contype="0" conaffinity="0"/>
+			<geom type="cylinder" fromto="0.33 -0.20 0.25 0.33 0.20 0.25" size="0.05" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>
+			<!-- 머신 카메라: 사람 정면을 내려다보는 NLF 입력. 로봇은 뒤에서 오므로 팔이 사람을 가리지 않는다.
+			     위치를 바꾸면 panda_husky_hqp.cpp kRackCamWorld 도 같이 바꾼다. 75도는 든 손까지 담는 화각. -->
+			<camera name="rack_cam" mode="fixed" resolution="848 480" fovy="75"
+			        pos="0.60 0 1.45" xyaxes="0 1 0 -0.7295 0 0.6839"/>
+		</body>
+
+		<light directional="false" diffuse=".8 .8 .8" specular="0.3 0.3 0.3" pos="1 1 3" dir="-1 -1 -3"/>
+		<light directional="false" diffuse=".8 .8 .8" specular="0.3 0.3 0.3" pos="1 -1 3" dir="-1 1 -3"/>
+		<light directional="false" diffuse=".8 .8 .8" specular="0.3 0.3 0.3" pos="-1 0 3" dir="1 0 -3"/>
+
+	</worldbody>
+
+
+
+</mujoco>

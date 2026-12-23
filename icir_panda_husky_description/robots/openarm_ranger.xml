@@ -1,0 +1,840 @@
+<!-- make_openarm_ranger.py 가 구운 파일이다. 손으로 고치지 말고 스크립트를 고쳐 다시 굽는다. -->
+<mujoco model="openarm_ranger">
+  <compiler angle="radian" meshdir="../meshes/" />
+  <default>
+    <default class="cue_taxel_pad">
+      <geom type="box" size="0.0040 0.0036 0.003" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="2" condim="3" friction="0.8 0.1 0.01" solimp="0.9 0.95 0.001" solref="0.01 1" />
+    </default>
+    <default class="cue_cell">
+      <joint type="slide" axis="0 0 -1" limited="true" range="0 0.005" stiffness="500" springref="0" damping="4.5" armature="0.01" />
+    </default>
+    <default class="cue_taxel">
+      <site type="box" size="0.0042 0.0038 0.006" pos="0 0 0.003" rgba="0 0 0 0" />
+    </default>
+    <default class="oa_robot">
+      <default class="oa_motor_DM8009">
+        <joint frictionloss="0.2" damping="1.0" armature="0.016" limited="true" type="hinge" />
+      </default>
+      <default class="oa_motor_DM4340">
+        <joint frictionloss="0.1" damping="0.9" armature="0.030" limited="true" type="hinge" />
+      </default>
+      <default class="oa_motor_DM4310">
+        <joint frictionloss="0.04" damping="0.9" armature="0.002" limited="true" type="hinge" />
+        <default class="oa_motor_finger">
+          <joint frictionloss="0" damping="0.6" />
+        </default>
+      </default>
+      <default class="oa_collision">
+        <geom material="collision_material" condim="3" conaffinity="1" priority="1" group="3" solref="0.005 1" friction="1 0.01 0.01" contype="5" />
+        <default class="oa_fingertip">
+          <geom condim="4" />
+        </default>
+      </default>
+      <default class="oa_visual">
+        <geom contype="0" conaffinity="0" group="1" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="base_link_left_00" content_type="model/obj" file="openarm/visual/arm/base_link_00.obj" scale="1 -1 1" />
+    <mesh name="base_link_left_01" content_type="model/obj" file="openarm/visual/arm/base_link_01.obj" scale="1 -1 1" />
+    <mesh name="base_link_left_collision_00" content_type="model/stl" file="openarm/collision/arm/base_link_00_motor_left.stl" />
+    <mesh name="base_link_left_collision_01" content_type="model/stl" file="openarm/collision/arm/base_link_01_plate_left.stl" />
+    <mesh name="link1_left_00" content_type="model/obj" file="openarm/visual/arm/link1_00.obj" scale="1 -1 1" />
+    <mesh name="link1_left_01" content_type="model/obj" file="openarm/visual/arm/link1_01.obj" scale="1 -1 1" />
+    <mesh name="link1_left_02" content_type="model/obj" file="openarm/visual/arm/link1_02.obj" scale="1 -1 1" />
+    <mesh name="link1_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link1_left.stl" />
+    <mesh name="link2_left_00" content_type="model/obj" file="openarm/visual/arm/link2_00.obj" scale="1 -1 1" />
+    <mesh name="link2_left_01" content_type="model/obj" file="openarm/visual/arm/link2_01.obj" scale="1 -1 1" />
+    <mesh name="link2_left_02" content_type="model/obj" file="openarm/visual/arm/link2_02.obj" scale="1 -1 1" />
+    <mesh name="link2_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link2_00_upper_left.stl" />
+    <mesh name="link2_left_collision_01" content_type="model/stl" file="openarm/collision/arm/link2_01_middle_left.stl" />
+    <mesh name="link2_left_collision_02" content_type="model/stl" file="openarm/collision/arm/link2_02_lower_left.stl" />
+    <mesh name="link3_left_00" content_type="model/obj" file="openarm/visual/arm/link3_00.obj" />
+    <mesh name="link3_left_01" content_type="model/obj" file="openarm/visual/arm/link3_01.obj" />
+    <mesh name="link3_left_02" content_type="model/obj" file="openarm/visual/arm/link3_02.obj" />
+    <mesh name="link3_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link3_00_body.stl" />
+    <mesh name="link3_left_collision_01" content_type="model/stl" file="openarm/collision/arm/link3_01_transition.stl" />
+    <mesh name="link3_left_collision_02" content_type="model/stl" file="openarm/collision/arm/link3_02_motor.stl" />
+    <mesh name="link4_left_00" content_type="model/obj" file="openarm/visual/arm/link4_00.obj" />
+    <mesh name="link4_left_01" content_type="model/obj" file="openarm/visual/arm/link4_01.obj" />
+    <mesh name="link4_left_02" content_type="model/obj" file="openarm/visual/arm/link4_02.obj" />
+    <mesh name="link4_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link4_00_tab.stl" />
+    <mesh name="link4_left_collision_01" content_type="model/stl" file="openarm/collision/arm/link4_01_body.stl" />
+    <mesh name="link4_left_collision_02" content_type="model/stl" file="openarm/collision/arm/link4_02_cover0.stl" />
+    <mesh name="link4_left_collision_03" content_type="model/stl" file="openarm/collision/arm/link4_03_cover1.stl" />
+    <mesh name="link5_left_00" content_type="model/obj" file="openarm/visual/arm/link5_00.obj" scale="1 -1 1" />
+    <mesh name="link5_left_01" content_type="model/obj" file="openarm/visual/arm/link5_01.obj" scale="1 -1 1" />
+    <mesh name="link5_left_02" content_type="model/obj" file="openarm/visual/arm/link5_02.obj" scale="1 -1 1" />
+    <mesh name="link5_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link5_00_plate0_left.stl" />
+    <mesh name="link5_left_collision_01" content_type="model/stl" file="openarm/collision/arm/link5_01_plate1_left.stl" />
+    <mesh name="link5_left_collision_02" content_type="model/stl" file="openarm/collision/arm/link5_02_trim0_left.stl" />
+    <mesh name="link5_left_collision_03" content_type="model/stl" file="openarm/collision/arm/link5_03_trim1_left.stl" />
+    <mesh name="link5_left_collision_04" content_type="model/stl" file="openarm/collision/arm/link5_04_trim2_left.stl" />
+    <mesh name="link5_left_collision_05" content_type="model/stl" file="openarm/collision/arm/link5_05_flange0_left.stl" />
+    <mesh name="link5_left_collision_06" content_type="model/stl" file="openarm/collision/arm/link5_06_flange1_left.stl" />
+    <mesh name="link5_left_collision_07" content_type="model/stl" file="openarm/collision/arm/link5_07_connector_left.stl" />
+    <mesh name="link5_left_collision_08" content_type="model/stl" file="openarm/collision/arm/link5_08_body_left.stl" />
+    <mesh name="link6_left_00" content_type="model/obj" file="openarm/visual/arm/link6_00.obj" scale="1 -1 1" />
+    <mesh name="link6_left_01" content_type="model/obj" file="openarm/visual/arm/link6_01.obj" scale="1 -1 1" />
+    <mesh name="link6_left_02" content_type="model/obj" file="openarm/visual/arm/link6_02.obj" scale="1 -1 1" />
+    <mesh name="link6_left_collision_00" content_type="model/stl" file="openarm/collision/arm/link6_00_motor_left.stl" />
+    <mesh name="link6_left_collision_01" content_type="model/stl" file="openarm/collision/arm/link6_01_ear0_left.stl" />
+    <mesh name="link6_left_collision_02" content_type="model/stl" file="openarm/collision/arm/link6_02_ear1_left.stl" />
+    <mesh name="link6_left_collision_03" content_type="model/stl" file="openarm/collision/arm/link6_03_base_left.stl" />
+    <mesh name="link6_left_collision_04" content_type="model/stl" file="openarm/collision/arm/link6_04_connector_left.stl" />
+    <mesh name="link6_left_collision_05" content_type="model/stl" file="openarm/collision/arm/link6_05_pivot_left.stl" />
+    <mesh name="ee_base_link_left_00" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_00.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_left_01" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_01.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_left_02" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_02.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_left_collision_00" content_type="model/stl" file="openarm/collision/gripper/ee_base_link_left.stl" />
+    <mesh name="base_link_right_00" content_type="model/obj" file="openarm/visual/arm/base_link_00.obj" />
+    <mesh name="base_link_right_01" content_type="model/obj" file="openarm/visual/arm/base_link_01.obj" />
+    <mesh name="base_link_right_collision_00" content_type="model/stl" file="openarm/collision/arm/base_link_00_motor.stl" />
+    <mesh name="base_link_right_collision_01" content_type="model/stl" file="openarm/collision/arm/base_link_01_plate.stl" />
+    <mesh name="link1_right_00" content_type="model/obj" file="openarm/visual/arm/link1_00.obj" />
+    <mesh name="link1_right_01" content_type="model/obj" file="openarm/visual/arm/link1_01.obj" />
+    <mesh name="link1_right_02" content_type="model/obj" file="openarm/visual/arm/link1_02.obj" />
+    <mesh name="link1_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link1.stl" />
+    <mesh name="link2_right_00" content_type="model/obj" file="openarm/visual/arm/link2_00.obj" />
+    <mesh name="link2_right_01" content_type="model/obj" file="openarm/visual/arm/link2_01.obj" />
+    <mesh name="link2_right_02" content_type="model/obj" file="openarm/visual/arm/link2_02.obj" />
+    <mesh name="link2_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link2_00_upper.stl" />
+    <mesh name="link2_right_collision_01" content_type="model/stl" file="openarm/collision/arm/link2_01_middle.stl" />
+    <mesh name="link2_right_collision_02" content_type="model/stl" file="openarm/collision/arm/link2_02_lower.stl" />
+    <mesh name="link3_right_00" content_type="model/obj" file="openarm/visual/arm/link3_00.obj" />
+    <mesh name="link3_right_01" content_type="model/obj" file="openarm/visual/arm/link3_01.obj" />
+    <mesh name="link3_right_02" content_type="model/obj" file="openarm/visual/arm/link3_02.obj" />
+    <mesh name="link3_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link3_00_body.stl" />
+    <mesh name="link3_right_collision_01" content_type="model/stl" file="openarm/collision/arm/link3_01_transition.stl" />
+    <mesh name="link3_right_collision_02" content_type="model/stl" file="openarm/collision/arm/link3_02_motor.stl" />
+    <mesh name="link4_right_00" content_type="model/obj" file="openarm/visual/arm/link4_00.obj" />
+    <mesh name="link4_right_01" content_type="model/obj" file="openarm/visual/arm/link4_01.obj" />
+    <mesh name="link4_right_02" content_type="model/obj" file="openarm/visual/arm/link4_02.obj" />
+    <mesh name="link4_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link4_00_tab.stl" />
+    <mesh name="link4_right_collision_01" content_type="model/stl" file="openarm/collision/arm/link4_01_body.stl" />
+    <mesh name="link4_right_collision_02" content_type="model/stl" file="openarm/collision/arm/link4_02_cover0.stl" />
+    <mesh name="link4_right_collision_03" content_type="model/stl" file="openarm/collision/arm/link4_03_cover1.stl" />
+    <mesh name="link5_right_00" content_type="model/obj" file="openarm/visual/arm/link5_00.obj" />
+    <mesh name="link5_right_01" content_type="model/obj" file="openarm/visual/arm/link5_01.obj" />
+    <mesh name="link5_right_02" content_type="model/obj" file="openarm/visual/arm/link5_02.obj" />
+    <mesh name="link5_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link5_00_plate0.stl" />
+    <mesh name="link5_right_collision_01" content_type="model/stl" file="openarm/collision/arm/link5_01_plate1.stl" />
+    <mesh name="link5_right_collision_02" content_type="model/stl" file="openarm/collision/arm/link5_02_trim0.stl" />
+    <mesh name="link5_right_collision_03" content_type="model/stl" file="openarm/collision/arm/link5_03_trim1.stl" />
+    <mesh name="link5_right_collision_04" content_type="model/stl" file="openarm/collision/arm/link5_04_trim2.stl" />
+    <mesh name="link5_right_collision_05" content_type="model/stl" file="openarm/collision/arm/link5_05_flange0.stl" />
+    <mesh name="link5_right_collision_06" content_type="model/stl" file="openarm/collision/arm/link5_06_flange1.stl" />
+    <mesh name="link5_right_collision_07" content_type="model/stl" file="openarm/collision/arm/link5_07_connector.stl" />
+    <mesh name="link5_right_collision_08" content_type="model/stl" file="openarm/collision/arm/link5_08_body.stl" />
+    <mesh name="link6_right_00" content_type="model/obj" file="openarm/visual/arm/link6_00.obj" />
+    <mesh name="link6_right_01" content_type="model/obj" file="openarm/visual/arm/link6_01.obj" />
+    <mesh name="link6_right_02" content_type="model/obj" file="openarm/visual/arm/link6_02.obj" />
+    <mesh name="link6_right_collision_00" content_type="model/stl" file="openarm/collision/arm/link6_00_motor.stl" />
+    <mesh name="link6_right_collision_01" content_type="model/stl" file="openarm/collision/arm/link6_01_ear0.stl" />
+    <mesh name="link6_right_collision_02" content_type="model/stl" file="openarm/collision/arm/link6_02_ear1.stl" />
+    <mesh name="link6_right_collision_03" content_type="model/stl" file="openarm/collision/arm/link6_03_base.stl" />
+    <mesh name="link6_right_collision_04" content_type="model/stl" file="openarm/collision/arm/link6_04_connector.stl" />
+    <mesh name="link6_right_collision_05" content_type="model/stl" file="openarm/collision/arm/link6_05_pivot.stl" />
+    <mesh name="ee_base_link_right_00" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_00.obj" />
+    <mesh name="ee_base_link_right_01" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_01.obj" />
+    <mesh name="ee_base_link_right_02" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_02.obj" />
+    <mesh name="ee_base_link_right_collision_00" content_type="model/stl" file="openarm/collision/gripper/ee_base_link.stl" />
+    <mesh name="link4_left_03" content_type="model/obj" file="openarm/visual/arm/link4_03.obj" />
+    <mesh name="link4_left_04" content_type="model/obj" file="openarm/visual/arm/link4_04.obj" />
+    <mesh name="link4_right_03" content_type="model/obj" file="openarm/visual/arm/link4_03.obj" />
+    <mesh name="link4_right_04" content_type="model/obj" file="openarm/visual/arm/link4_04.obj" />
+    <mesh name="ee_base_link_left_03" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_03.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_left_04" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_04.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_left_05" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_05.obj" scale="1 -1 1" />
+    <mesh name="ee_base_link_right_03" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_03.obj" />
+    <mesh name="ee_base_link_right_04" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_04.obj" />
+    <mesh name="ee_base_link_right_05" content_type="model/obj" file="openarm/visual/gripper/ee_base_link_05.obj" />
+    <mesh name="body_link0_00" file="openarm/visual/body/body_link0_00.obj" />
+    <mesh name="body_link0_01" file="openarm/visual/body/body_link0_01.obj" />
+    <mesh name="body_link0_02" file="openarm/visual/body/body_link0_02.obj" />
+    <mesh name="body_link0_03" file="openarm/visual/body/body_link0_03.obj" />
+    <mesh name="body_link0_04" file="openarm/visual/body/body_link0_04.obj" />
+    <mesh name="body_link0_05" file="openarm/visual/body/body_link0_05.obj" />
+    <mesh name="zed_mount_00" file="openarm/visual/zed_mount/zed_mount_00.obj" />
+    <mesh name="zed_mount_01" file="openarm/visual/zed_mount/zed_mount_01.obj" />
+    <mesh name="body_base_bracket_left_collision" file="openarm/collision/body/base_bracket_left.stl" />
+    <mesh name="body_base_bracket_right_collision" file="openarm/collision/body/base_bracket_right.stl" />
+    <mesh name="body_base_plate_collision" file="openarm/collision/body/base_plate.stl" />
+    <mesh name="body_chest_cover_collision" file="openarm/collision/body/chest_cover.stl" />
+    <mesh name="body_column_collision" file="openarm/collision/body/column.stl" />
+    <mesh name="body_diagonal_brace_collision" file="openarm/collision/body/diagonal_brace.stl" />
+    <mesh name="zedm" file="openarm/visual/zed/zedm.stl" />
+    <mesh name="zed_mount_shell_collision" file="openarm/collision/zed_mount/zed_mount_shell.stl" />
+    <mesh name="zed_mount_support_collision" file="openarm/collision/zed_mount/zed_mount_support.stl" />
+    <material name="collision_material" rgba="0.8 0.2 0.2 0.5" />
+    <material name="base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="base_link_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link1_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link1_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link1_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link2_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link2_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link2_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link3_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link3_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link3_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link4_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link4_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link4_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link4_03_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link4_04_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link5_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link5_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link5_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link6_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="link6_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="link6_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_02_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_01_mat" rgba="0.65 0.65 0.65 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_03_mat" rgba="0.501960784 1 0.501960784 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_04_mat" rgba="0.694117647 0.694117647 0.694117647 1" specular="0.0" shininess="0.0" />
+    <material name="ee_base_link_05_mat" rgba="0.694117647 0.694117647 0.694117647 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_00_mat" rgba="0.866666667 0.909803922 1 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_01_mat" rgba="0.866666667 0.909803922 1 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_02_mat" rgba="0.866666667 0.909803922 1 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_03_mat" rgba="0.09412 0.09412 0.09412 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_04_mat" rgba="0.866666667 0.909803922 1 1" specular="0.0" shininess="0.0" />
+    <material name="body_link0_05_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="zed_mount_00_mat" rgba="0.247 0.247 0.247 1" specular="0.0" shininess="0.0" />
+    <material name="zed_mount_01_mat" rgba="1 0.949019608 0.909803922 1" specular="0.0" shininess="0.0" />
+    <material name="zedm_mat" rgba="0 0 0 1" />
+    <mesh name="ranger_base_body1" file="ranger/base_body1.stl" />
+    <mesh name="ranger_base_body2" file="ranger/base_body2.stl" />
+    <mesh name="ranger_base_dark" file="ranger/base_dark.stl" />
+    <mesh name="ranger_base_black" file="ranger/base_black.stl" />
+    <mesh name="ranger_base_gray" file="ranger/base_gray.stl" />
+    <mesh name="ranger_steer" file="ranger/steer.stl" />
+    <mesh name="ranger_wheel" file="ranger/wheel.stl" />
+  </asset>
+  <worldbody>
+    <body name="ranger" pos="-1.2 0 0.07">
+      <freejoint name="root" />
+      <inertial pos="0 0 0" mass="58" diaginertia="1.45302 2.75029 3.71393" />
+      <geom type="mesh" mesh="ranger_base_body1" rgba="0.92 0.92 0.92 1" contype="0" conaffinity="0" group="1" />
+      <geom type="mesh" mesh="ranger_base_body2" rgba="0.92 0.92 0.92 1" contype="0" conaffinity="0" group="1" />
+      <geom type="mesh" mesh="ranger_base_dark" rgba="0.18 0.18 0.18 1" contype="0" conaffinity="0" group="1" />
+      <geom type="mesh" mesh="ranger_base_black" rgba="0.05 0.05 0.05 1" contype="0" conaffinity="0" group="1" />
+      <geom type="mesh" mesh="ranger_base_gray" rgba="0.7 0.7 0.7 1" contype="0" conaffinity="0" group="1" />
+      <geom name="ranger_body" type="box" size="0.36 0.25 0.1125" pos="0 0 -0.0875" rgba="0.15 0.15 0.15 0" contype="5" group="2" />
+      <body name="ranger_fl_steer" pos="0.247 0.193 -0.1">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.0017 0.0017 0.0017" />
+        <joint name="fl_steering_joint" type="hinge" axis="0 0 1" range="-2.1 2.1" damping="0.5" armature="0.01" />
+        <geom type="mesh" mesh="ranger_steer" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1" quat="0 0 0 1" />
+        <body name="ranger_fl_wheel" pos="0 0 -0.12">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.0121 0.02 0.0121" />
+          <joint name="fl_wheel" type="hinge" axis="0 1 0" damping="0.05" frictionloss="0.02" />
+          <geom type="mesh" mesh="ranger_wheel" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1" />
+          <geom name="ranger_fl_wheel" type="ellipsoid" size="0.1 0.1 0.04" quat="0.707107 0.707107 0 0" rgba="0.1 0.1 0.1 0" group="2" condim="6" />
+        </body>
+      </body>
+      <body name="ranger_fr_steer" pos="0.247 -0.193 -0.1">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.0017 0.0017 0.0017" />
+        <joint name="fr_steering_joint" type="hinge" axis="0 0 1" range="-2.1 2.1" damping="0.5" armature="0.01" />
+        <geom type="mesh" mesh="ranger_steer" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+        <body name="ranger_fr_wheel" pos="0 0 -0.12">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.0121 0.02 0.0121" />
+          <joint name="fr_wheel" type="hinge" axis="0 1 0" damping="0.05" frictionloss="0.02" />
+          <geom type="mesh" mesh="ranger_wheel" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1" quat="0 1 0 0" />
+          <geom name="ranger_fr_wheel" type="ellipsoid" size="0.1 0.1 0.04" quat="0.707107 0.707107 0 0" rgba="0.1 0.1 0.1 0" group="2" condim="6" />
+        </body>
+      </body>
+      <body name="ranger_rl_steer" pos="-0.247 0.193 -0.1">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.0017 0.0017 0.0017" />
+        <joint name="rl_steering_joint" type="hinge" axis="0 0 1" range="-2.1 2.1" damping="0.5" armature="0.01" />
+        <geom type="mesh" mesh="ranger_steer" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1" quat="0 0 0 1" />
+        <body name="ranger_rl_wheel" pos="0 0 -0.12">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.0121 0.02 0.0121" />
+          <joint name="rl_wheel" type="hinge" axis="0 1 0" damping="0.05" frictionloss="0.02" />
+          <geom type="mesh" mesh="ranger_wheel" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1" />
+          <geom name="ranger_rl_wheel" type="ellipsoid" size="0.1 0.1 0.04" quat="0.707107 0.707107 0 0" rgba="0.1 0.1 0.1 0" group="2" condim="6" />
+        </body>
+      </body>
+      <body name="ranger_rr_steer" pos="-0.247 -0.193 -0.1">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.0017 0.0017 0.0017" />
+        <joint name="rr_steering_joint" type="hinge" axis="0 0 1" range="-2.1 2.1" damping="0.5" armature="0.01" />
+        <geom type="mesh" mesh="ranger_steer" rgba="0.2 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+        <body name="ranger_rr_wheel" pos="0 0 -0.12">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.0121 0.02 0.0121" />
+          <joint name="rr_wheel" type="hinge" axis="0 1 0" damping="0.05" frictionloss="0.02" />
+          <geom type="mesh" mesh="ranger_wheel" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" group="1" quat="0 1 0 0" />
+          <geom name="ranger_rr_wheel" type="ellipsoid" size="0.1 0.1 0.04" quat="0.707107 0.707107 0 0" rgba="0.1 0.1 0.1 0" group="2" condim="6" />
+        </body>
+      </body>
+      <geom name="openarm_riser" type="box" size="0.13 0.10 0.01275" pos="0.17 0 0.03775" rgba="0.25 0.25 0.27 1" contype="5" group="1" />
+      <body name="openarm_body" pos="0.2 0 0.0505">
+        <inertial pos="-0.02 0 0.35" mass="4" diaginertia="0.2 0.2 0.01" />
+        <geom name="body_link0_00_visual" type="mesh" mesh="body_link0_00" material="body_link0_00_mat" class="oa_visual" />
+        <geom name="body_link0_01_visual" type="mesh" mesh="body_link0_01" material="body_link0_01_mat" class="oa_visual" />
+        <geom name="body_link0_02_visual" type="mesh" mesh="body_link0_02" material="body_link0_02_mat" class="oa_visual" />
+        <geom name="body_link0_03_visual" type="mesh" mesh="body_link0_03" material="body_link0_03_mat" class="oa_visual" />
+        <geom name="body_link0_04_visual" type="mesh" mesh="body_link0_04" material="body_link0_04_mat" class="oa_visual" />
+        <geom name="body_link0_05_visual" type="mesh" mesh="body_link0_05" material="body_link0_05_mat" class="oa_visual" />
+        <geom name="body_base_bracket_left_collision" type="mesh" mesh="body_base_bracket_left_collision" class="oa_collision" />
+        <geom name="body_base_bracket_right_collision" type="mesh" mesh="body_base_bracket_right_collision" class="oa_collision" />
+        <geom name="body_base_plate_collision" type="mesh" mesh="body_base_plate_collision" class="oa_collision" />
+        <geom name="body_chest_cover_collision" type="mesh" mesh="body_chest_cover_collision" class="oa_collision" />
+        <geom name="body_column_collision" type="mesh" mesh="body_column_collision" class="oa_collision" />
+        <geom name="body_diagonal_brace_collision" type="mesh" mesh="body_diagonal_brace_collision" class="oa_collision" />
+        <body name="openarm_body_zed_support_base_link" pos="0.03 0 0.743" quat="0.878817 0 -0.477159 0">
+          <inertial pos="0.014296 0.0034952 0.047826" mass="0.13704" fullinertia="0.00018293 0.00011247 0.00012779 -6.3997e-06 -3.1024e-05 -8.6526e-06" />
+          <frame name="zed_mount_visual">
+            <geom name="zed_mount_00_visual" type="mesh" mesh="zed_mount_00" material="zed_mount_00_mat" class="oa_visual" />
+            <geom name="zed_mount_01_visual" type="mesh" mesh="zed_mount_01" material="zed_mount_01_mat" class="oa_visual" />
+            <geom name="zedm_visual" type="mesh" mesh="zedm" pos="0.0386446426247 0.000966585 0.0710378956814" euler="0 1.08210413624 0" material="zedm_mat" class="oa_visual" />
+            <camera name="camera_head_left" pos="0.0386446426247 0.032466585 0.0710378956814" xyaxes="0 -1 0 0.882947592859 0 0.469471562786" fovy="52" resolution="640 360" />
+            <camera name="camera_head_right" pos="0.0386446426247 -0.030533415 0.0710378956814" xyaxes="0 -1 0 0.882947592859 0 0.469471562786" fovy="52" resolution="640 360" />
+          </frame>
+          <frame name="zed_mount_collision">
+            <geom name="zed_mount_shell_collision" type="mesh" mesh="zed_mount_shell_collision" class="oa_collision" />
+            <geom name="zed_mount_support_collision" type="mesh" mesh="zed_mount_support_collision" class="oa_collision" />
+            <geom name="zedm_collision" type="mesh" mesh="zedm" class="oa_collision" pos="0.0386446426247 0.000966585 0.0710378956814" euler="0 1.08210413624 0" />
+          </frame>
+        </body>
+        <body name="openarm_arm_origin" pos="0 0 0.697">
+          <body name="openarm_left_base_link" pos="0 0.03 0">
+            <inertial pos="0.00253124 0.0258186 2.70658e-05" quat="0.706815721259 -2.1457591538e-05 1.46856942085e-06 0.70739772103" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
+            <geom name="base_link_left_00" type="mesh" mesh="base_link_left_00" class="oa_visual" material="base_link_00_mat" />
+            <geom name="base_link_left_01" type="mesh" mesh="base_link_left_01" class="oa_visual" material="base_link_01_mat" />
+            <geom name="base_link_left_collision_00" type="mesh" mesh="base_link_left_collision_00" class="oa_collision" />
+            <geom name="base_link_left_collision_01" type="mesh" mesh="base_link_left_collision_01" class="oa_collision" />
+            <body name="openarm_left_link1" pos="0 0.0625 0">
+              <inertial pos="0.00090035 0.044466 2.88441e-05" quat="0.999901 -0.000371041 -5.04627e-05 -0.0140338" mass="1.14167" diaginertia="0.00109459 0.000758935 0.000670659" />
+              <joint name="openarm_left_joint1" pos="0 0 0" axis="0 1 0" range="-3.4907 1.3963" actuatorfrcrange="-40 40" class="oa_motor_DM8009" />
+              <geom name="link1_left_00" type="mesh" mesh="link1_left_00" class="oa_visual" material="link1_00_mat" />
+              <geom name="link1_left_01" type="mesh" mesh="link1_left_01" class="oa_visual" material="link1_01_mat" />
+              <geom name="link1_left_02" type="mesh" mesh="link1_left_02" class="oa_visual" material="link1_02_mat" />
+              <geom name="link1_left_collision_00" type="mesh" mesh="link1_left_collision_00" class="oa_collision" />
+              <body name="openarm_left_link2" pos="0 0.06 0">
+                <inertial pos="-0.0247185 -7.60578e-08 -0.0312643" quat="0.999342 -6.47495e-06 -0.0362804 3.02331e-06" mass="0.277509" diaginertia="0.000153968 0.000113062 8.19211e-05" />
+                <joint name="openarm_left_joint2" pos="0 0 0" axis="-1 0 0" range="-3.3161 0.17453" actuatorfrcrange="-40 40" class="oa_motor_DM8009" />
+                <geom name="link2_left_00" type="mesh" mesh="link2_left_00" class="oa_visual" material="link2_00_mat" />
+                <geom name="link2_left_01" type="mesh" mesh="link2_left_01" class="oa_visual" material="link2_01_mat" />
+                <geom name="link2_left_02" type="mesh" mesh="link2_left_02" class="oa_visual" material="link2_02_mat" />
+                <geom name="link2_left_collision_00" type="mesh" mesh="link2_left_collision_00" class="oa_collision" />
+                <geom name="link2_left_collision_01" type="mesh" mesh="link2_left_collision_01" class="oa_collision" />
+                <geom name="link2_left_collision_02" type="mesh" mesh="link2_left_collision_02" class="oa_collision" />
+                <body name="openarm_left_link3" pos="0 0 -0.06625">
+                  <inertial pos="-0.00300862 -0.000514813 -0.109368" quat="0.998906 -0.00891348 0.0458105 0.00280505" mass="1.07386" diaginertia="0.00129561 0.00114038 0.000553361" />
+                  <joint name="openarm_left_joint3" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-27 27" class="oa_motor_DM4340" />
+                  <geom name="link3_left_00" type="mesh" mesh="link3_left_00" class="oa_visual" material="link3_00_mat" />
+                  <geom name="link3_left_01" type="mesh" mesh="link3_left_01" class="oa_visual" material="link3_01_mat" />
+                  <geom name="link3_left_02" type="mesh" mesh="link3_left_02" class="oa_visual" material="link3_02_mat" />
+                  <geom name="link3_left_collision_00" type="mesh" mesh="link3_left_collision_00" class="oa_collision" />
+                  <geom name="link3_left_collision_01" type="mesh" mesh="link3_left_collision_01" class="oa_collision" />
+                  <geom name="link3_left_collision_02" type="mesh" mesh="link3_left_collision_02" class="oa_collision" />
+                  <body name="openarm_left_link4" pos="0 0 -0.15375">
+                    <inertial pos="-0.00310326 -0.00136539 -0.0574601" quat="0.996952 0.00947325 0.00348083 0.0773554" mass="0.634853" diaginertia="0.000469894 0.000433114 0.000245134" />
+                    <joint name="openarm_left_joint4" pos="0 0 0" axis="0 -1 0" range="0 2.4435" actuatorfrcrange="-27 27" class="oa_motor_DM4340" />
+                    <geom name="link4_left_00" type="mesh" mesh="link4_left_00" class="oa_visual" material="link4_00_mat" />
+                    <geom name="link4_left_01" type="mesh" mesh="link4_left_01" class="oa_visual" material="link4_01_mat" />
+                    <geom name="link4_left_02" type="mesh" mesh="link4_left_02" class="oa_visual" material="link4_02_mat" />
+                    <geom name="link4_left_03" type="mesh" mesh="link4_left_03" class="oa_visual" material="link4_03_mat" />
+                    <geom name="link4_left_04" type="mesh" mesh="link4_left_04" class="oa_visual" material="link4_04_mat" />
+                    <geom name="link4_left_collision_00" type="mesh" mesh="link4_left_collision_00" class="oa_collision" />
+                    <geom name="link4_left_collision_01" type="mesh" mesh="link4_left_collision_01" class="oa_collision" />
+                    <geom name="link4_left_collision_02" type="mesh" mesh="link4_left_collision_02" class="oa_collision" />
+                    <geom name="link4_left_collision_03" type="mesh" mesh="link4_left_collision_03" class="oa_collision" />
+                    <body name="openarm_left_link5" pos="0 0 -0.0955">
+                      <inertial pos="-0.000737189 0.000412407 -0.0470938" quat="0.685547 -0.0023482 -0.00297125 0.728019" mass="0.615659" diaginertia="0.000334799 0.00027946 0.000176657" />
+                      <joint name="openarm_left_joint5" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                      <geom name="link5_left_00" type="mesh" mesh="link5_left_00" class="oa_visual" material="link5_00_mat" />
+                      <geom name="link5_left_01" type="mesh" mesh="link5_left_01" class="oa_visual" material="link5_01_mat" />
+                      <geom name="link5_left_02" type="mesh" mesh="link5_left_02" class="oa_visual" material="link5_02_mat" />
+                      <geom name="link5_left_collision_00" type="mesh" mesh="link5_left_collision_00" class="oa_collision" />
+                      <geom name="link5_left_collision_01" type="mesh" mesh="link5_left_collision_01" class="oa_collision" />
+                      <geom name="link5_left_collision_02" type="mesh" mesh="link5_left_collision_02" class="oa_collision" />
+                      <geom name="link5_left_collision_03" type="mesh" mesh="link5_left_collision_03" class="oa_collision" />
+                      <geom name="link5_left_collision_04" type="mesh" mesh="link5_left_collision_04" class="oa_collision" />
+                      <geom name="link5_left_collision_05" type="mesh" mesh="link5_left_collision_05" class="oa_collision" />
+                      <geom name="link5_left_collision_06" type="mesh" mesh="link5_left_collision_06" class="oa_collision" />
+                      <geom name="link5_left_collision_07" type="mesh" mesh="link5_left_collision_07" class="oa_collision" />
+                      <geom name="link5_left_collision_08" type="mesh" mesh="link5_left_collision_08" class="oa_collision" />
+                      <body name="openarm_left_link6" pos="0 0 -0.1205">
+                        <inertial pos="2.27438e-05 -0.000686496 5.44e-05" quat="0.999832 -0.0183155 0.000397003 -0.000757974" mass="0.475203" diaginertia="0.000179276 0.000136249 0.000135339" />
+                        <joint name="openarm_left_joint6" pos="0 0 0" axis="0 -1 0" range="-0.7854 0.7854" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                        <geom name="link6_left_00" type="mesh" mesh="link6_left_00" class="oa_visual" material="link6_00_mat" />
+                        <geom name="link6_left_01" type="mesh" mesh="link6_left_01" class="oa_visual" material="link6_01_mat" />
+                        <geom name="link6_left_02" type="mesh" mesh="link6_left_02" class="oa_visual" material="link6_02_mat" />
+                        <geom name="link6_left_collision_00" type="mesh" mesh="link6_left_collision_00" class="oa_collision" />
+                        <geom name="link6_left_collision_01" type="mesh" mesh="link6_left_collision_01" class="oa_collision" />
+                        <geom name="link6_left_collision_02" type="mesh" mesh="link6_left_collision_02" class="oa_collision" />
+                        <geom name="link6_left_collision_03" type="mesh" mesh="link6_left_collision_03" class="oa_collision" />
+                        <geom name="link6_left_collision_04" type="mesh" mesh="link6_left_collision_04" class="oa_collision" />
+                        <geom name="link6_left_collision_05" type="mesh" mesh="link6_left_collision_05" class="oa_collision" />
+                        <body name="openarm_left_ee_base_link">
+                          <inertial pos="0.0137902 -0.0084073 -0.05938" quat="0.760121 0.648846 -0.0304587 -0.0169317" mass="0.52832" diaginertia="0.000219417 0.000166122 0.000155742" />
+                          <joint name="openarm_left_joint7" pos="0 0 0" axis="1 0 0" range="-1.5708 1.5708" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                          <geom name="ee_base_link_left_00" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_00" class="oa_visual" material="ee_base_link_00_mat" />
+                          <geom name="ee_base_link_left_01" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_left_01" class="oa_visual" material="ee_base_link_01_mat" />
+                          <geom name="ee_base_link_left_02" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_left_02" class="oa_visual" material="ee_base_link_02_mat" />
+                          <geom name="ee_base_link_left_03" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_03" class="oa_visual" material="ee_base_link_03_mat" />
+                          <geom name="ee_base_link_left_04" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_04" class="oa_visual" material="ee_base_link_04_mat" />
+                          <geom name="ee_base_link_left_05" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_05" class="oa_visual" material="ee_base_link_05_mat" />
+                          <geom name="ee_base_link_left_collision_00" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_left_collision_00" class="oa_collision" />
+                          <camera name="camera_wrist_left" pos="0.018235698724 0.0185484974467 -0.101449129513" quat="0.676215661106 -0.206761341879 -0.049327479509 -0.705371481522" fovy="52.9" resolution="960 600" />
+                          <site name="left_ee_control_point" pos="0 0 0.0" size="0.01" rgba="0 1 0 1" />
+                          <body name="left_tool_frame" pos="0 0 0" quat="0 0.92388 0.382683 0">
+                            <body name="left_MASSAGE_PROBE" pos="0 0 0.0700">
+                              <geom name="left_probe_stem" type="cylinder" fromto="0 0 0 0 0 0.15" size="0.012" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" condim="3" friction="0.8 0.1 0.01" solimp="0.9 0.95 0.001" solref="0.01 1" />
+                              <body name="left_PALM" pos="-0.00215 -0.00215 0.18523" quat="0.999048 -0.030844 0.030844 0">
+                                <geom name="left_palm_wrist" type="cylinder" fromto="0.0043 0.0043 -0.0348 0 0 0.014" size="0.015" density="1000" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" />
+                                <frame quat="0.923880 0 0 0.382683">
+                                  <body name="left_PAD_GIMBAL" pos="0 0 0.020">
+                                    <joint name="left_pad_tilt_long" type="hinge" axis="0 1 0" limited="true" range="-0.26 0.26" stiffness="2" springref="0" damping="0.03" armature="0.0001" />
+                                    <joint name="left_pad_tilt_side" type="hinge" axis="1 0 0" limited="true" range="-0.26 0.26" stiffness="2" springref="0" damping="0.03" armature="0.0001" />
+                                    <geom name="left_palm_body" type="ellipsoid" size="0.032 0.022 0.012" pos="0 0 0.00200" density="3870" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" />
+                                    <body name="left_palm_cell_0_0" pos="0.02045 -0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="left_palm_cell_0_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_0_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_0_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_0_1" pos="0.02045 -0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="left_palm_cell_0_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_0_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_0_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_0_2" pos="0.02045 0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="left_palm_cell_0_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_0_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_0_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_0_3" pos="0.02045 0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="left_palm_cell_0_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_0_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_0_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_1_0" pos="0.01227 -0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="left_palm_cell_1_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_1_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_1_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_1_1" pos="0.01227 -0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="left_palm_cell_1_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_1_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_1_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_1_2" pos="0.01227 0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="left_palm_cell_1_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_1_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_1_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_1_3" pos="0.01227 0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="left_palm_cell_1_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_1_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_1_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_2_0" pos="0.00409 -0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="left_palm_cell_2_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_2_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_2_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_2_1" pos="0.00409 -0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="left_palm_cell_2_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_2_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_2_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_2_2" pos="0.00409 0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="left_palm_cell_2_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_2_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_2_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_2_3" pos="0.00409 0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="left_palm_cell_2_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_2_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_2_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_3_0" pos="-0.00409 -0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="left_palm_cell_3_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_3_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_3_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_3_1" pos="-0.00409 -0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="left_palm_cell_3_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_3_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_3_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_3_2" pos="-0.00409 0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="left_palm_cell_3_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_3_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_3_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_3_3" pos="-0.00409 0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="left_palm_cell_3_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_3_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_3_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_4_0" pos="-0.01227 -0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="left_palm_cell_4_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_4_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_4_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_4_1" pos="-0.01227 -0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="left_palm_cell_4_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_4_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_4_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_4_2" pos="-0.01227 0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="left_palm_cell_4_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_4_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_4_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_4_3" pos="-0.01227 0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="left_palm_cell_4_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_4_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_4_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_5_0" pos="-0.02045 -0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="left_palm_cell_5_0" class="cue_cell" />
+                                      <geom name="left_palm_pad_5_0" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_5_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_5_1" pos="-0.02045 -0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="left_palm_cell_5_1" class="cue_cell" />
+                                      <geom name="left_palm_pad_5_1" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_5_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_5_2" pos="-0.02045 0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="left_palm_cell_5_2" class="cue_cell" />
+                                      <geom name="left_palm_pad_5_2" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_5_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="left_palm_cell_5_3" pos="-0.02045 0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="left_palm_cell_5_3" class="cue_cell" />
+                                      <geom name="left_palm_pad_5_3" class="cue_taxel_pad" />
+                                      <site name="left_palm_taxel_5_3" class="cue_taxel" />
+                                    </body>
+                                  </body>
+                                </frame>
+                              </body>
+                              <site name="left_probe_tip" pos="0 0 0.220" size="0.004" rgba="1 0 0 1" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="openarm_right_base_link" pos="0 -0.03 0">
+            <inertial pos="0.00253124 -0.0258186 2.70658e-05" quat="0.70739772103 1.46856942085e-06 -2.1457591538e-05 0.706815721259" mass="1.14323" diaginertia="0.00159935 0.00113608 0.000750542" />
+            <geom name="base_link_right_00" type="mesh" mesh="base_link_right_00" class="oa_visual" material="base_link_00_mat" />
+            <geom name="base_link_right_01" type="mesh" mesh="base_link_right_01" class="oa_visual" material="base_link_01_mat" />
+            <geom name="base_link_right_collision_00" type="mesh" mesh="base_link_right_collision_00" class="oa_collision" />
+            <geom name="base_link_right_collision_01" type="mesh" mesh="base_link_right_collision_01" class="oa_collision" />
+            <body name="openarm_right_link1" pos="0 -0.0625 0">
+              <inertial pos="0.00090035 -0.044466 2.88441e-05" quat="0.999901 0.000371041 -5.04627e-05 0.0140338" mass="1.14167" diaginertia="0.00109459 0.000758935 0.000670659" />
+              <joint name="openarm_right_joint1" pos="0 0 0" axis="0 -1 0" range="-1.3963 3.4907" actuatorfrcrange="-40 40" class="oa_motor_DM8009" />
+              <geom name="link1_right_00" type="mesh" mesh="link1_right_00" class="oa_visual" material="link1_00_mat" />
+              <geom name="link1_right_01" type="mesh" mesh="link1_right_01" class="oa_visual" material="link1_01_mat" />
+              <geom name="link1_right_02" type="mesh" mesh="link1_right_02" class="oa_visual" material="link1_02_mat" />
+              <geom name="link1_right_collision_00" type="mesh" mesh="link1_right_collision_00" class="oa_collision" />
+              <body name="openarm_right_link2" pos="0 -0.06 0">
+                <inertial pos="-0.0247185 7.60578e-08 -0.0312643" quat="0.999342 6.47495e-06 -0.0362804 -3.02331e-06" mass="0.277509" diaginertia="0.000153968 0.000113062 8.19211e-05" />
+                <joint name="openarm_right_joint2" pos="0 0 0" axis="-1 0 0" range="-0.17453 3.3161" actuatorfrcrange="-40 40" class="oa_motor_DM8009" />
+                <geom name="link2_right_00" type="mesh" mesh="link2_right_00" class="oa_visual" material="link2_00_mat" />
+                <geom name="link2_right_01" type="mesh" mesh="link2_right_01" class="oa_visual" material="link2_01_mat" />
+                <geom name="link2_right_02" type="mesh" mesh="link2_right_02" class="oa_visual" material="link2_02_mat" />
+                <geom name="link2_right_collision_00" type="mesh" mesh="link2_right_collision_00" class="oa_collision" />
+                <geom name="link2_right_collision_01" type="mesh" mesh="link2_right_collision_01" class="oa_collision" />
+                <geom name="link2_right_collision_02" type="mesh" mesh="link2_right_collision_02" class="oa_collision" />
+                <body name="openarm_right_link3" pos="0 0 -0.06625">
+                  <inertial pos="-0.00300862 -0.000514813 -0.109368" quat="0.998906 -0.00891348 0.0458105 0.00280505" mass="1.07386" diaginertia="0.00129561 0.00114038 0.000553361" />
+                  <joint name="openarm_right_joint3" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-27 27" class="oa_motor_DM4340" />
+                  <geom name="link3_right_00" type="mesh" mesh="link3_right_00" class="oa_visual" material="link3_00_mat" />
+                  <geom name="link3_right_01" type="mesh" mesh="link3_right_01" class="oa_visual" material="link3_01_mat" />
+                  <geom name="link3_right_02" type="mesh" mesh="link3_right_02" class="oa_visual" material="link3_02_mat" />
+                  <geom name="link3_right_collision_00" type="mesh" mesh="link3_right_collision_00" class="oa_collision" />
+                  <geom name="link3_right_collision_01" type="mesh" mesh="link3_right_collision_01" class="oa_collision" />
+                  <geom name="link3_right_collision_02" type="mesh" mesh="link3_right_collision_02" class="oa_collision" />
+                  <body name="openarm_right_link4" pos="0 0 -0.15375">
+                    <inertial pos="-0.00310326 -0.00136539 -0.0574601" quat="0.996952 0.00947325 0.00348083 0.0773554" mass="0.634853" diaginertia="0.000469894 0.000433114 0.000245134" />
+                    <joint name="openarm_right_joint4" pos="0 0 0" axis="0 -1 0" range="0 2.4435" actuatorfrcrange="-27 27" class="oa_motor_DM4340" />
+                    <geom name="link4_right_00" type="mesh" mesh="link4_right_00" class="oa_visual" material="link4_00_mat" />
+                    <geom name="link4_right_01" type="mesh" mesh="link4_right_01" class="oa_visual" material="link4_01_mat" />
+                    <geom name="link4_right_02" type="mesh" mesh="link4_right_02" class="oa_visual" material="link4_02_mat" />
+                    <geom name="link4_right_03" type="mesh" mesh="link4_right_03" class="oa_visual" material="link4_03_mat" />
+                    <geom name="link4_right_04" type="mesh" mesh="link4_right_04" class="oa_visual" material="link4_04_mat" />
+                    <geom name="link4_right_collision_00" type="mesh" mesh="link4_right_collision_00" class="oa_collision" />
+                    <geom name="link4_right_collision_01" type="mesh" mesh="link4_right_collision_01" class="oa_collision" />
+                    <geom name="link4_right_collision_02" type="mesh" mesh="link4_right_collision_02" class="oa_collision" />
+                    <geom name="link4_right_collision_03" type="mesh" mesh="link4_right_collision_03" class="oa_collision" />
+                    <body name="openarm_right_link5" pos="0 0 -0.0955">
+                      <inertial pos="-0.000737189 -0.000412407 -0.0470938" quat="0.728019 -0.00297125 -0.0023482 0.685547" mass="0.615659" diaginertia="0.000334799 0.00027946 0.000176657" />
+                      <joint name="openarm_right_joint5" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                      <geom name="link5_right_00" type="mesh" mesh="link5_right_00" class="oa_visual" material="link5_00_mat" />
+                      <geom name="link5_right_01" type="mesh" mesh="link5_right_01" class="oa_visual" material="link5_01_mat" />
+                      <geom name="link5_right_02" type="mesh" mesh="link5_right_02" class="oa_visual" material="link5_02_mat" />
+                      <geom name="link5_right_collision_00" type="mesh" mesh="link5_right_collision_00" class="oa_collision" />
+                      <geom name="link5_right_collision_01" type="mesh" mesh="link5_right_collision_01" class="oa_collision" />
+                      <geom name="link5_right_collision_02" type="mesh" mesh="link5_right_collision_02" class="oa_collision" />
+                      <geom name="link5_right_collision_03" type="mesh" mesh="link5_right_collision_03" class="oa_collision" />
+                      <geom name="link5_right_collision_04" type="mesh" mesh="link5_right_collision_04" class="oa_collision" />
+                      <geom name="link5_right_collision_05" type="mesh" mesh="link5_right_collision_05" class="oa_collision" />
+                      <geom name="link5_right_collision_06" type="mesh" mesh="link5_right_collision_06" class="oa_collision" />
+                      <geom name="link5_right_collision_07" type="mesh" mesh="link5_right_collision_07" class="oa_collision" />
+                      <geom name="link5_right_collision_08" type="mesh" mesh="link5_right_collision_08" class="oa_collision" />
+                      <body name="openarm_right_link6" pos="0 0 -0.1205">
+                        <inertial pos="2.27438e-05 0.000686496 5.44e-05" quat="0.999832 0.0183155 0.000397003 0.000757974" mass="0.475203" diaginertia="0.000179276 0.000136249 0.000135339" />
+                        <joint name="openarm_right_joint6" pos="0 0 0" axis="0 1 0" range="-0.7854 0.7854" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                        <geom name="link6_right_00" type="mesh" mesh="link6_right_00" class="oa_visual" material="link6_00_mat" />
+                        <geom name="link6_right_01" type="mesh" mesh="link6_right_01" class="oa_visual" material="link6_01_mat" />
+                        <geom name="link6_right_02" type="mesh" mesh="link6_right_02" class="oa_visual" material="link6_02_mat" />
+                        <geom name="link6_right_collision_00" type="mesh" mesh="link6_right_collision_00" class="oa_collision" />
+                        <geom name="link6_right_collision_01" type="mesh" mesh="link6_right_collision_01" class="oa_collision" />
+                        <geom name="link6_right_collision_02" type="mesh" mesh="link6_right_collision_02" class="oa_collision" />
+                        <geom name="link6_right_collision_03" type="mesh" mesh="link6_right_collision_03" class="oa_collision" />
+                        <geom name="link6_right_collision_04" type="mesh" mesh="link6_right_collision_04" class="oa_collision" />
+                        <geom name="link6_right_collision_05" type="mesh" mesh="link6_right_collision_05" class="oa_collision" />
+                        <body name="openarm_right_ee_base_link">
+                          <inertial pos="0.0137902 0.0084073 -0.05938" quat="0.648846 0.760121 0.0169317 0.0304587" mass="0.52832" diaginertia="0.000219417 0.000166122 0.000155742" />
+                          <joint name="openarm_right_joint7" pos="0 0 0" axis="1 0 0" range="-1.5708 1.5708" actuatorfrcrange="-7 7" class="oa_motor_DM4310" />
+                          <geom name="ee_base_link_right_00" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_right_00" class="oa_visual" material="ee_base_link_00_mat" />
+                          <geom name="ee_base_link_right_01" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_right_01" class="oa_visual" material="ee_base_link_01_mat" />
+                          <geom name="ee_base_link_right_02" pos="0.0205 0 0" type="mesh" mesh="ee_base_link_right_02" class="oa_visual" material="ee_base_link_02_mat" />
+                          <geom name="ee_base_link_right_03" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_right_03" class="oa_visual" material="ee_base_link_03_mat" />
+                          <geom name="ee_base_link_right_04" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_right_04" class="oa_visual" material="ee_base_link_04_mat" />
+                          <geom name="ee_base_link_right_05" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_right_05" class="oa_visual" material="ee_base_link_05_mat" />
+                          <geom name="ee_base_link_right_collision_00" pos="0.0205 0 0" quat="1 0 0 0" type="mesh" mesh="ee_base_link_right_collision_00" class="oa_collision" />
+                          <site name="right_ee_control_point" pos="0.0 0.0 0.0" size="0.01" rgba="1 0 0 1" />
+                          <body name="tool_frame" pos="0 0 0" quat="0 0.92388 0.382683 0">
+                            <body name="MASSAGE_PROBE" pos="0 0 0.0700">
+                              <geom name="probe_stem" type="cylinder" fromto="0 0 0 0 0 0.15" size="0.012" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" condim="3" friction="0.8 0.1 0.01" solimp="0.9 0.95 0.001" solref="0.01 1" />
+                              <body name="PALM" pos="-0.00215 -0.00215 0.18523" quat="0.999048 -0.030844 0.030844 0">
+                                <geom name="palm_wrist" type="cylinder" fromto="0.0043 0.0043 -0.0348 0 0 0.014" size="0.015" density="1000" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" />
+                                <frame quat="0.923880 0 0 0.382683">
+                                  <body name="PAD_GIMBAL" pos="0 0 0.020">
+                                    <joint name="pad_tilt_long" type="hinge" axis="0 1 0" limited="true" range="-0.26 0.26" stiffness="2" springref="0" damping="0.03" armature="0.0001" />
+                                    <joint name="pad_tilt_side" type="hinge" axis="1 0 0" limited="true" range="-0.26 0.26" stiffness="2" springref="0" damping="0.03" armature="0.0001" />
+                                    <geom name="palm_body" type="ellipsoid" size="0.032 0.022 0.012" pos="0 0 0.00200" density="3870" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" />
+                                    <body name="palm_cell_0_0" pos="0.02045 -0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="palm_cell_0_0" class="cue_cell" />
+                                      <geom name="palm_pad_0_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_0_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_0_1" pos="0.02045 -0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="palm_cell_0_1" class="cue_cell" />
+                                      <geom name="palm_pad_0_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_0_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_0_2" pos="0.02045 0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="palm_cell_0_2" class="cue_cell" />
+                                      <geom name="palm_pad_0_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_0_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_0_3" pos="0.02045 0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                      <joint name="palm_cell_0_3" class="cue_cell" />
+                                      <geom name="palm_pad_0_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_0_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_1_0" pos="0.01227 -0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="palm_cell_1_0" class="cue_cell" />
+                                      <geom name="palm_pad_1_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_1_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_1_1" pos="0.01227 -0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="palm_cell_1_1" class="cue_cell" />
+                                      <geom name="palm_pad_1_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_1_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_1_2" pos="0.01227 0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="palm_cell_1_2" class="cue_cell" />
+                                      <geom name="palm_pad_1_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_1_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_1_3" pos="0.01227 0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                      <joint name="palm_cell_1_3" class="cue_cell" />
+                                      <geom name="palm_pad_1_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_1_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_2_0" pos="0.00409 -0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="palm_cell_2_0" class="cue_cell" />
+                                      <geom name="palm_pad_2_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_2_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_2_1" pos="0.00409 -0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="palm_cell_2_1" class="cue_cell" />
+                                      <geom name="palm_pad_2_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_2_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_2_2" pos="0.00409 0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="palm_cell_2_2" class="cue_cell" />
+                                      <geom name="palm_pad_2_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_2_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_2_3" pos="0.00409 0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                      <joint name="palm_cell_2_3" class="cue_cell" />
+                                      <geom name="palm_pad_2_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_2_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_3_0" pos="-0.00409 -0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="palm_cell_3_0" class="cue_cell" />
+                                      <geom name="palm_pad_3_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_3_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_3_1" pos="-0.00409 -0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="palm_cell_3_1" class="cue_cell" />
+                                      <geom name="palm_pad_3_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_3_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_3_2" pos="-0.00409 0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="palm_cell_3_2" class="cue_cell" />
+                                      <geom name="palm_pad_3_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_3_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_3_3" pos="-0.00409 0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                      <joint name="palm_cell_3_3" class="cue_cell" />
+                                      <geom name="palm_pad_3_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_3_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_4_0" pos="-0.01227 -0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="palm_cell_4_0" class="cue_cell" />
+                                      <geom name="palm_pad_4_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_4_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_4_1" pos="-0.01227 -0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="palm_cell_4_1" class="cue_cell" />
+                                      <geom name="palm_pad_4_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_4_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_4_2" pos="-0.01227 0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="palm_cell_4_2" class="cue_cell" />
+                                      <geom name="palm_pad_4_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_4_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_4_3" pos="-0.01227 0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                      <joint name="palm_cell_4_3" class="cue_cell" />
+                                      <geom name="palm_pad_4_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_4_3" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_5_0" pos="-0.02045 -0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="palm_cell_5_0" class="cue_cell" />
+                                      <geom name="palm_pad_5_0" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_5_0" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_5_1" pos="-0.02045 -0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="palm_cell_5_1" class="cue_cell" />
+                                      <geom name="palm_pad_5_1" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_5_1" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_5_2" pos="-0.02045 0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="palm_cell_5_2" class="cue_cell" />
+                                      <geom name="palm_pad_5_2" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_5_2" class="cue_taxel" />
+                                    </body>
+                                    <body name="palm_cell_5_3" pos="-0.02045 0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                      <joint name="palm_cell_5_3" class="cue_cell" />
+                                      <geom name="palm_pad_5_3" class="cue_taxel_pad" />
+                                      <site name="palm_taxel_5_3" class="cue_taxel" />
+                                    </body>
+                                  </body>
+                                </frame>
+                              </body>
+                              <site name="probe_tip" pos="0 0 0.220" size="0.004" rgba="1 0 0 1" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="ranger_fl_steer_motor" joint="fl_steering_joint" kp="100" forcelimited="true" forcerange="-10 10" ctrllimited="true" ctrlrange="-2.1 2.1" />
+    <position name="ranger_fr_steer_motor" joint="fr_steering_joint" kp="100" forcelimited="true" forcerange="-10 10" ctrllimited="true" ctrlrange="-2.1 2.1" />
+    <position name="ranger_rl_steer_motor" joint="rl_steering_joint" kp="100" forcelimited="true" forcerange="-10 10" ctrllimited="true" ctrlrange="-2.1 2.1" />
+    <position name="ranger_rr_steer_motor" joint="rr_steering_joint" kp="100" forcelimited="true" forcerange="-10 10" ctrllimited="true" ctrlrange="-2.1 2.1" />
+    <velocity name="ranger_fl_wheel_motor" joint="fl_wheel" kv="10" forcelimited="true" forcerange="-15 15" />
+    <velocity name="ranger_fr_wheel_motor" joint="fr_wheel" kv="10" forcelimited="true" forcerange="-15 15" />
+    <velocity name="ranger_rl_wheel_motor" joint="rl_wheel" kv="10" forcelimited="true" forcerange="-15 15" />
+    <velocity name="ranger_rr_wheel_motor" joint="rr_wheel" kv="10" forcelimited="true" forcerange="-15 15" />
+    <motor name="openarm_right_joint1_motor" joint="openarm_right_joint1" />
+    <motor name="openarm_right_joint2_motor" joint="openarm_right_joint2" />
+    <motor name="openarm_right_joint3_motor" joint="openarm_right_joint3" />
+    <motor name="openarm_right_joint4_motor" joint="openarm_right_joint4" />
+    <motor name="openarm_right_joint5_motor" joint="openarm_right_joint5" />
+    <motor name="openarm_right_joint6_motor" joint="openarm_right_joint6" />
+    <motor name="openarm_right_joint7_motor" joint="openarm_right_joint7" />
+    <motor name="openarm_left_joint1_motor" joint="openarm_left_joint1" />
+    <motor name="openarm_left_joint2_motor" joint="openarm_left_joint2" />
+    <motor name="openarm_left_joint3_motor" joint="openarm_left_joint3" />
+    <motor name="openarm_left_joint4_motor" joint="openarm_left_joint4" />
+    <motor name="openarm_left_joint5_motor" joint="openarm_left_joint5" />
+    <motor name="openarm_left_joint6_motor" joint="openarm_left_joint6" />
+    <motor name="openarm_left_joint7_motor" joint="openarm_left_joint7" />
+  </actuator>
+  <contact>
+    <exclude body1="ranger" body2="ranger_fl_wheel" />
+    <exclude body1="ranger" body2="ranger_fr_wheel" />
+    <exclude body1="ranger" body2="ranger_rl_wheel" />
+    <exclude body1="ranger" body2="ranger_rr_wheel" />
+  </contact>
+  <sensor>
+    <force name="probe_force" site="probe_tip" />
+    <torque name="probe_torque" site="probe_tip" />
+    <touch name="palm_touch_0_0" site="palm_taxel_0_0" />
+    <touch name="palm_touch_0_1" site="palm_taxel_0_1" />
+    <touch name="palm_touch_0_2" site="palm_taxel_0_2" />
+    <touch name="palm_touch_0_3" site="palm_taxel_0_3" />
+    <touch name="palm_touch_1_0" site="palm_taxel_1_0" />
+    <touch name="palm_touch_1_1" site="palm_taxel_1_1" />
+    <touch name="palm_touch_1_2" site="palm_taxel_1_2" />
+    <touch name="palm_touch_1_3" site="palm_taxel_1_3" />
+    <touch name="palm_touch_2_0" site="palm_taxel_2_0" />
+    <touch name="palm_touch_2_1" site="palm_taxel_2_1" />
+    <touch name="palm_touch_2_2" site="palm_taxel_2_2" />
+    <touch name="palm_touch_2_3" site="palm_taxel_2_3" />
+    <touch name="palm_touch_3_0" site="palm_taxel_3_0" />
+    <touch name="palm_touch_3_1" site="palm_taxel_3_1" />
+    <touch name="palm_touch_3_2" site="palm_taxel_3_2" />
+    <touch name="palm_touch_3_3" site="palm_taxel_3_3" />
+    <touch name="palm_touch_4_0" site="palm_taxel_4_0" />
+    <touch name="palm_touch_4_1" site="palm_taxel_4_1" />
+    <touch name="palm_touch_4_2" site="palm_taxel_4_2" />
+    <touch name="palm_touch_4_3" site="palm_taxel_4_3" />
+    <touch name="palm_touch_5_0" site="palm_taxel_5_0" />
+    <touch name="palm_touch_5_1" site="palm_taxel_5_1" />
+    <touch name="palm_touch_5_2" site="palm_taxel_5_2" />
+    <touch name="palm_touch_5_3" site="palm_taxel_5_3" />
+    <force name="left_probe_force" site="left_probe_tip" />
+    <torque name="left_probe_torque" site="left_probe_tip" />
+    <touch name="left_palm_touch_0_0" site="left_palm_taxel_0_0" />
+    <touch name="left_palm_touch_0_1" site="left_palm_taxel_0_1" />
+    <touch name="left_palm_touch_0_2" site="left_palm_taxel_0_2" />
+    <touch name="left_palm_touch_0_3" site="left_palm_taxel_0_3" />
+    <touch name="left_palm_touch_1_0" site="left_palm_taxel_1_0" />
+    <touch name="left_palm_touch_1_1" site="left_palm_taxel_1_1" />
+    <touch name="left_palm_touch_1_2" site="left_palm_taxel_1_2" />
+    <touch name="left_palm_touch_1_3" site="left_palm_taxel_1_3" />
+    <touch name="left_palm_touch_2_0" site="left_palm_taxel_2_0" />
+    <touch name="left_palm_touch_2_1" site="left_palm_taxel_2_1" />
+    <touch name="left_palm_touch_2_2" site="left_palm_taxel_2_2" />
+    <touch name="left_palm_touch_2_3" site="left_palm_taxel_2_3" />
+    <touch name="left_palm_touch_3_0" site="left_palm_taxel_3_0" />
+    <touch name="left_palm_touch_3_1" site="left_palm_taxel_3_1" />
+    <touch name="left_palm_touch_3_2" site="left_palm_taxel_3_2" />
+    <touch name="left_palm_touch_3_3" site="left_palm_taxel_3_3" />
+    <touch name="left_palm_touch_4_0" site="left_palm_taxel_4_0" />
+    <touch name="left_palm_touch_4_1" site="left_palm_taxel_4_1" />
+    <touch name="left_palm_touch_4_2" site="left_palm_taxel_4_2" />
+    <touch name="left_palm_touch_4_3" site="left_palm_taxel_4_3" />
+    <touch name="left_palm_touch_5_0" site="left_palm_taxel_5_0" />
+    <touch name="left_palm_touch_5_1" site="left_palm_taxel_5_1" />
+    <touch name="left_palm_touch_5_2" site="left_palm_taxel_5_2" />
+    <touch name="left_palm_touch_5_3" site="left_palm_taxel_5_3" />
+  </sensor>
+</mujoco>

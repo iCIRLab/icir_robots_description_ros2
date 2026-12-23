@@ -1,4 +1,24 @@
 <mujoco model="husky">
+    <!-- 촉진 패드의 촉각 칸. 접촉 물성은 옛 공 프로브 그대로. contype/conaffinity 0/2: 사람(2/4)과만 닿고,
+         칸끼리는 안 닿는다(칸마다 따로 움직이는 몸이라 2/2 면 이웃 칸이 서로 걸린다). -->
+    <default>
+        <default class="cue_taxel_pad">
+            <geom type="box" size="0.0040 0.0036 0.003" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="2"
+                  condim="3" friction="0.8 0.1 0.01" solimp="0.9 0.95 0.001" solref="0.01 1"/>
+        </default>
+        <!-- 칸 스프링 (2026-11-03): 칸마다 짧은 슬라이드로 따로 들어가 등 곡면을 따라 눕는다(실물 실리콘 커버 역할).
+             패드는 요추용으로 볼록한데 견갑 사이(흉추)도 볼록해서, 칸이 고정이면 가운데 한 줄(행 1~2)만 닿았다.
+             k=1000 -> 500 N/m (2026-11-10): 1.9Hz 힘 흔들림을 줄이려 강성을 반으로(std 1.69 -> 1.59N, 효과 작음).
+             20N 을 10칸이 나누면 칸당 4mm 라 행정을 3 -> 5mm 로 늘렸다(바닥을 치면 다시 딱딱해진다).
+             칸 질량 0.35g 로는 sqrt(k/m)*dt ~ 1 이라 불안정 -> armature 10g. 임계감쇠 2*sqrt(k*m) = 감쇠 4.5.
+             20 으로 올려 봤더니(2026-11-10) std 는 그대로(1.58 -> 1.67N)고 4Hz 이상 성분과 급변이 늘어 되돌렸다. -->
+        <default class="cue_cell">
+            <joint type="slide" axis="0 0 -1" limited="true" range="0 0.005" stiffness="500" springref="0" damping="4.5" armature="0.01"/>
+        </default>
+        <default class="cue_taxel">
+            <site type="box" size="0.0042 0.0038 0.006" pos="0 0 0.003" rgba="0 0 0 0"/>
+        </default>
+    </default>
     <compiler angle="radian" meshdir="../meshes/" />
     <!-- <size njmax="5000" nconmax="1000" /> -->
     <asset>
@@ -16,20 +36,51 @@
         <mesh name="link5" file="link5.stl" />
         <mesh name="link6" file="link6.stl" />
         <mesh name="link7" file="link7.stl" />
-        <mesh name="finger" file="finger.stl" />
-        <mesh name="hand" file="hand.stl" />
+        <!-- 손목 카메라 겉몸통(RealSense D435, 90x25x25mm). CMakeLists 가 빌드할 때
+             d435.dae 에서 구워낸다. 이쪽은 mm 가 아니라 m 단위라 scale 을 안 준다.
+             메시 로컬 축: +z 가 렌즈 방향, x 가 긴 쪽, y 가 높이. -->
+        <mesh name="d435" file="d435.stl"/>
     </asset>
     <worldbody>
-        <body name="husky" pos = "0 0 0">
+        <!-- 시작 위치를 x=-1.2 로 뺐다. 인식 자세(r)에서 손목 카메라가 사람 전신을
+             담으려면 거리가 필요하다 - 원점에서는 카메라 높이 1.02m, 사람까지 1.5m라
+             세로로 z=0.24~1.80m 만 보여 무릎 아래가 잘렸다(화각 여유 -13.5도).
+             1.2m 물러난 자리에서는 2.68m 가 되어 여유 +3.5도로 발끝까지 들어온다.
+             r 을 누를 때 베이스를 후진시키는 방법도 해봤지만, 바퀴 구동이 아직
+             미해결이라(마찰 문턱 3N·m) 시작 위치로 두는 편이 확실하다.
+             ⚠ 그만큼 프로브도 멀어진다 - 접촉 단계에서는 다시 다가가야 한다. -->
+        <body name="husky" pos = "-1.2 0 0">
             <freejoint name="root"/>         
             <!-- ROS1 원본에는 quat="0.707107 0 0 0.707107" 이 함께 있었다. MuJoCo 3.x 는
                  inertial 에 quat 과 fullinertia 를 같이 주면 씬 전체를 거부한다
                  (mjpro200 은 받아줬다). fullinertia 가 방향까지 담고 있으므로 quat 을 뺀다. -->
             <inertial pos="0 0 0" mass = "46.034" fullinertia="0.6022 1.7386 2.0296 -0.02364 -0.1197 -0.001544"/>
             <!-- <joint name="centroid_l" type="free" pos="0 0 0"/> -->
-            <geom class="cls" size="0.4937 0.28545 0.061875" pos="0 0 0.061875" type="box" />
-            <geom class="cls" size="0.39496 0.28545 0.051875" pos="0 0 0.175625" type="box" />
+            <geom class="cls" size="0.4937 0.28545 0.061875" pos="0 0 0.061875" type="box" contype="5"/>
+            <geom class="cls" size="0.39496 0.28545 0.051875" pos="0 0 0.175625" type="box" contype="5"/>
             <geom class="viz" pos="0.0812 0 0.245" type="mesh" mesh="top_plate" rgba = "0.2 0.2 0.2 1.0" />
+            <!-- 3인칭 카메라와 그 마스트. 프로브에 달린 손목 카메라는 등에 5cm 앞까지 가면
+                 등살만 보여 사람 검출이 끊기고(로그: "사람 미검출 - 추론 건너뜀"), 계획이
+                 개루프로 돌다 위상이 어긋나 프로브가 엉뚱한 곳을 눌렀다. 이 카메라는 누르는
+                 동안에도 사람 전체를 본다.
+                 마스트는 class viz 라 충돌이 없다(팔 동작에 간섭하지 않는다).
+                 자리: 상판 오른쪽(-y) 가장자리의 앞뒤 중간이다. 상판이 x≈-0.31~0.47 이라
+                 중간은 x≈0.08, 오른쪽 끝은 y≈-0.285 라 그 안쪽인 -0.25 에 둔다.
+                 가운데(y=0)에 두면 판다가 앞을 막아 사람이 통째로 가린다.
+                 ⚠ 촉진 때 허스키 몸체가 월드 x=0.86 이고 사람 등이 x≈0.85 다. 상판 중간이면
+                 카메라가 등을 9cm 지나친 자리에 서므로, 누르는 동안에는 등을 못 본다.
+                 그 구간은 손목 카메라가 맡는다.
+                 - 가운데(y=0)에 두면 판다가 앞을 막아 사람이 통째로 가린다. 오른쪽으로 비킨다.
+                 - 높이는 상판(0.28)이 아니라 1.00 이다. 상판 높이로는 촉진 거리(0.42m)에서
+                   종아리밖에 안 보였다. 앞서 NLF 가 사람을 놓친 건 높이가 아니라 뒤로 0.6m
+                   빼서 거리가 늘어난 탓이었다 - 자리는 상판 뒤끝 그대로 두고 높이만 올린다.
+                 방위: MuJoCo 카메라는 자기 -z 를 본다. 옆으로 비킨 만큼 13도 안쪽으로 틀어
+                 사람이 화면 가운데 오게 한다. x축=(0.225,-0.9744,0), y축(위)=(0,0,1) 이면
+                 -z 가 (0.9744,0.225,0) 으로 사람 쪽을 향한다. -->
+            <geom class="viz" type="cylinder" fromto="-0.12 -0.25 0.245 -0.12 -0.25 1.00" size="0.02"
+                  rgba="0.2 0.2 0.2 1"/>
+            <camera name="husky_cam" mode="fixed" resolution="848 480" fovy="60"
+                    pos="-0.12 -0.25 1.00" xyaxes="0.225 -0.9744 0 0 0 1"/>
             <geom class="viz" pos="-0.48 0 0.091"  quat="0 0 1 0" type="mesh" mesh="bumper" rgba = "0.2 0.2 0.2 1.0"/>
             <geom class="viz" pos="0.48 0 0.091" type="mesh" mesh="bumper" rgba = "0.2 0.2 0.2 1.0" />
             <geom class="viz" pos="0 0 0" type="mesh" mesh="base_link" rgba = "0.8 0.8 0.0 1.0"/>
@@ -59,47 +110,268 @@
                 <geom name="r_r_wheel"  class="cls" size="0.1651 0.1651 0.01" quat="0.707107 0.707106 0 0" type="ellipsoid" />
             </body>
 	<body name="panda_link0" pos="0.35 0 0.25" quat="1 0 0 0">
-		<geom type="mesh" mesh="link0" rgba=".95 .99 .92 1" />
+		<!-- 팔 링크와 허스키 상판의 contype 5 = 1(로봇/바닥) | 4(사람 conaffinity).
+		     기본 1 이면 사람(contype 2, conaffinity 4)과 충돌이 계산되지 않아 팔이 몸을 유령처럼
+		     통과했고, 그 접촉은 프로브 센서에도 안 잡혔다. 프로브(2/2)와는 여전히 안 부딪힌다. -->
+		<geom type="mesh" mesh="link0" rgba=".95 .99 .92 1" contype="5" />
 		<body name="panda_link1" pos="-0.0 0 0.333">
 		    <inertial pos="0.003875 0.002081 -0.175" quat="0.711549 0.00634377 -0.0131124 0.702485" mass="4.97068" diaginertia="0.707137 0.703435 0.00852456" />
 		    <joint name="panda_joint1" pos="0 0 0" axis="0 0 1" limited="true" range="-2.8973 2.8973" damping="10" frictionloss="5" />
-		    <geom type="mesh" mesh="link1" rgba=".95 .99 .92 1" />
+		    <geom type="mesh" mesh="link1" rgba=".95 .99 .92 1" contype="5" />
 		    <body name="panda_link2" pos="0 0 0" quat="0.707107 -0.707107 0 0">
 		        <inertial pos="-0.003141 -0.02872 0.003495" quat="-0.168175 0.828366 -0.122878 0.520027" mass="0.646926" diaginertia="0.0310326 0.0283001 0.00273425" />
 		        <joint name="panda_joint2" pos="0 0 0" axis="0 0 1" limited="true" range="-1.7628 1.7628" damping="5" frictionloss="2" />
-		        <geom type="mesh" mesh="link2" rgba=".95 .99 .92 1" />
+		        <geom type="mesh" mesh="link2" rgba=".95 .99 .92 1" contype="5" />
 		        <body name="panda_link3" pos="0 -0.316 0" quat="0.707107 0.707107 0 0">
 		            <inertial pos="0.027518 0.039252 -0.066502" quat="0.662769 -0.00678331 0.252053 0.705096" mass="3.2286" diaginertia="0.0415014 0.0414793 0.00124635" />
 		            <joint name="panda_joint3" pos="0 0 0" axis="0 0 1" limited="true" range="-2.8973 2.8973" damping="5" frictionloss="2" />
-		            <geom type="mesh" mesh="link3" rgba=".95 .99 .92 1" />
+		            <geom type="mesh" mesh="link3" rgba=".95 .99 .92 1" contype="5" />
 		            <body name="panda_link4" pos="0.0825 0 0" quat="0.707107 0.707107 0 0">
 		                <inertial pos="-0.05317 0.104419 0.027454" quat="0.65058 0.529822 -0.0962034 0.535518" mass="3.5879" diaginertia="0.0349596 0.0281483 0.0106201" />
 		                <joint name="panda_joint4" pos="0 0 0" axis="0 0 1" limited="true" range="-3.0718 -0.0698" damping="1" frictionloss="0.5" />
-		                <geom type="mesh" mesh="link4" rgba=".95 .99 .92 1"/>
+		                <geom type="mesh" mesh="link4" rgba=".95 .99 .92 1" contype="5"/>
 		                <body name="panda_link5" pos="-0.0825 0.384 0" quat="0.707107 -0.707107 0 0">
 		                    <inertial pos="-0.011953 0.041065 -0.038437" quat="0.987313 -0.0121954 0.0719187 -0.141037" mass="1.22595" diaginertia="0.0367625 0.0288531 0.00803437" />
 		                    <joint name="panda_joint5" pos="0 0 0" axis="0 0 1" limited="true" range="-2.8973 2.8973" damping="2" frictionloss="1" />
-		                    <geom type="mesh" mesh="link5" rgba=".95 .99 .92 1" />
+		                    <geom type="mesh" mesh="link5" rgba=".95 .99 .92 1" contype="5" />
 		                    <body name="panda_link6" pos="0 0 0" quat="0.707107 0.707107 0 0">
 		                        <inertial pos="0.060149 -0.014117 -0.010517" quat="0.101075 0.59332 0.0287227 0.798079" mass="1.66656" diaginertia="0.00584276 0.00431037 0.00159787" />
 		                        <joint name="panda_joint6" pos="0 0 0" axis="0 0 1" limited="true" range="-0.0175 3.7525" damping="1" frictionloss="0.5" />
-		                        <geom type="mesh" mesh="link6" rgba=".95 .99 .92 1" />
+		                        <geom type="mesh" mesh="link6" rgba=".95 .99 .92 1" contype="5" />
 		                        <body name="panda_link7" pos="0.088 0 0" quat="0.707107 0.707107 0 0">
-		                            <inertial pos="0.010517 -0.004252 0.061597" quat="0.992939 -0.0762041 0.0733595 -0.0537067" mass="1.46552" diaginertia="0.0168829 0.0130722 0.00714258" />
+		                            <!-- 손을 떼면서 관성도 같이 줄였다. 원래 값(mass 1.46552)은 link7(0.735522)에
+                                 손(0.73)이 녹아 있는 합이었다 - 씬에서 손 지오메트리만 지워도 이 값이 남아
+                                 있으면 MuJoCo는 손이 그대로 달린 것처럼 계산한다. 컨트롤러는 pinocchio
+                                 모델(husky_panda_hand.urdf)로 중력보상을 푸는데 거기엔 손이 없으니, 0.73kg
+                                 만큼 덜 밀어서 팔이 주저앉았다. 여기 값은 그 URDF의 link7 관성 그대로다. -->
+                            <inertial pos="0.010517 -0.004252 0.061597" mass="0.735522" fullinertia="0.012516 0.010027 0.004815 -0.000428 -0.001196 -0.000741" />
 		                            <joint name="panda_joint7" pos="0 0 0" axis="0 0 1" limited="true" range="-2.8973 2.8973" damping="1" frictionloss="0.5" />
-		                            <geom class="viz" type="mesh" mesh="link7" rgba=".95 .99 .92 1" />
-                                    <geom pos="0 0 0.107" quat="0.92388 0 0 -0.382683" type="mesh" mesh="hand" rgba=".95 .99 .92 1"/>
-                                    <body name="panda_leftfinger" pos="0 0 0.1654" quat="0.92388 0 0 -0.382683">
-                                        <inertial pos="0 0.0145644 0.0227941" mass="0.1" diaginertia="3.01221e-05 2.95874e-05 6.95125e-06" />
-                                        <joint name="panda_finger_joint1" pos="0 0 0" axis="0 1 0" type="slide" limited="true" range="0 0.04" damping="500" />
-                                        <geom class="viz" type="mesh" mesh="finger" rgba=".95 .99 .92 1"/>
-                                        <geom class="cls" quat="0 0 0 1" size="0.005 0.005 0.0135" pos="0.0 0 0.035"  friction="1.0 1.0 1.0" type="box"/>
-                                    </body>
-                                    <body name="panda_rightfinger" pos="0 0 0.1654" quat="0.92388 0 0 -0.382683">
-                                        <inertial pos="0 -0.0145644 0.0227941" quat="0 0 0 1" mass="0.1" diaginertia="3.01221e-05 2.95874e-05 6.95125e-06" />
-                                        <joint name="panda_finger_joint2" pos="0 0 0" axis="0 -1 0" type="slide" limited="true" range="0 0.04" damping="500" />
-                                        <geom class="viz" quat="0 0 0 1" type="mesh" mesh="finger" rgba=".95 .99 .92 1"/>
-                                        <geom class="cls" quat="0 0 0 1" size="0.005 0.005 0.0135" pos="0.0 0 0.035"  friction="1.0 1.0 1.0" type="box"/>
+		                            <geom class="viz" type="mesh" mesh="link7" rgba=".95 .99 .92 1" contype="4" conaffinity="0"/>  <!-- 사람과만. 로봇끼리는 link5 볼록껍질과 자주 겹친다 -->
+                                    <!-- 마사지건 모양 프로브. 두손가락 그리퍼를 떼고 그 자리에 붙였다.
+                                         촉진은 물건을 쥐지 않는데, 손가락은 접촉면을 둘로 쪼개고 충돌
+                                         캡슐이 보이는 모양과 달라서 몸에 파묻힌 것처럼 보이면서 실제로는
+                                         닿지 않았다. gen3 쪽(GEN3_URDF_V12.xml)과 같은 부품이다.
+
+                                         panda_link8(플랜지, link7에서 z로 107mm) 자리에서 +z로 뻗는다.
+                                         패드 면 가운데가 220mm 나가서 link7 기준 327mm(아래 머리 꺾임 참고) - 컨트롤러의
+                                         ee_offset_이 이 값이다(panda_husky_hqp.cpp의 joint7_to_finger_).
+
+                                         contype/conaffinity 2/2: 사람(2/4)과만 닿는다. 사람 쪽 마스크를
+                                         그렇게 갈라둔 이유는 make_smplx_humanoid.py에 적혀 있다. -->
+                                    <body name="MASSAGE_PROBE" pos="0 0 0.107">
+                                        <geom name="probe_stem" type="cylinder" fromto="0 0 0 0 0 0.15" size="0.012"
+                                              rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" condim="3"
+                                              friction="0.8 0.1 0.01" solimp="0.9 0.95 0.001" solref="0.01 1"/>
+                                        <!-- 촉진 패드 (2026-10-27). 트레이너가 허리 아치·견갑처럼 거의 안 움직이는 곳을 짚는 방식을 따른다.
+                                             마사지 로봇 끝단(Aescape AirPoints 같은)처럼 공 프로브보다 넓고 손바닥 판보다 좁은 길쭉한 패드다.
+
+                                             촉각 면은 XELA uSkin uSPa 46 한 장 기준: 30.6 x 50.6mm, 칸 24개(4 x 6).
+                                             칸 간격은 면적을 고르게 나눈 값이다(데이터시트의 실제 칸 배치를 받으면 맞출 것).
+                                             실물은 칸마다 3축 힘을 주지만 여기 touch 센서는 법선력만 준다.
+                                             긴 축(6칸)을 반지름 100mm 로 볼록하게 휘었다 - 요추 전만(척추 방향으로 오목)에 맞춘다. 양 끝이 2.2mm 내려간다.
+                                             칸마다 패드 geom 이 따로 있어야 접촉이 칸별로 잡힌다(판 하나면 접촉점이 1~4개뿐).
+                                             ForceSignalsPlugin 이 palm_touch_<행>_<열> 을 /icir/palm/touch 로 낸다. 행 0 이 긴 축 +x' 끝.
+
+                                             긴 축 방향: 플랜지 (1,1)/√2 쪽(손목 카메라 화면의 "위")에 둔다. 홈에서 이 방향이 로봇 정면(+x)이고,
+                                             촉진 때 프로브를 앞으로 눕히면 연직 위가 된다 - 그러면 긴 축이 척추를 따라 선다. 컨트롤러가 손목 롤을
+                                             따로 잡지 않으므로(출발 자세에서 최소 회전) 실제 각도는 화면으로 확인할 것.
+
+                                             스펀지 슬라이드(k=1000)는 뺐다(2026-11-02): 누르는 중 위아래로 밀리며 132N 이 튀었다.
+                                             짐벌 경첩은 더 뻣뻣하게 되살렸다(2026-11-03, 아래 PAD_GIMBAL 참고).
+                                             패드 면 가운데(probe_tip)는 플랜지 z 0.220 이다(아래 머리 꺾임 참고).
+                                             -->
+                                        <!-- 머리 꺾임 50도, 대 10cm 연장 (2026-10-27): 랫풀다운 견갑 사이(spine3)는 판다 어깨보다 9cm 높고 등이 위로 18~31도
+                                             기울어 있다. 팔은 안 비튼 평면 자세(j1/j3/j5 거의 0, j7 = 홈 -45도)에서 j6 상한(3.75) 때문에 도구축을
+                                             아래로 25~40도 숙여야 편하다(오프라인 IK). 그래서 패드 면을 손목 카메라 쪽 (1,1)/√2 로 50도 젖혀 위를 보게 한다 -
+                                             도구축 아래 30도면 패드 법선이 위 20도로 등과 거의 나란하다. 플랜지 기준 패드 법선 = (0.5417, 0.5417, 0.6428).
+                                             이 값은 컨트롤러(panda_husky_hqp.cpp kPadNormalFlange, kPadTiltDeg)가 자세를 풀 때 쓴다 - 바꾸면 같이 바꾼다.
+                                             카메라 쪽으로 젖히면 카메라가 접촉면 앞으로 나오므로 대(stem)를 0.05 -> 0.15m 로 늘려 면 가운데(probe_tip)를
+                                             플랜지 z 0.220 에 둔다 - 카메라가 접촉면보다 51mm 뒤. joint7_to_finger_ = 0.107 + 0.220.
+                                             남은 기울기(도달 탐색의 '짐벌 예상' 각)는 패드 모서리가 먼저 닿는 채로 남는다. -->
+                                        <body name="PALM" pos="-0.0189 -0.0189 0.19757" quat="0.906308 -0.298836 0.298836 0">
+                                            <!-- 목: 대(stem) 끝(플랜지 z 0.045 -> 이 프레임 -0.0375 -0.0375 -0.018)에서 패드 몸통까지 비스듬히.
+                                                 겉모습과 질량만. -->
+                                            <geom name="palm_wrist" type="cylinder" fromto="0.0379 0.0379 -0.0101 0 0 0.014" size="0.015" density="1000"
+                                                  rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0"/>
+                                            <!-- 몸통: 납작한 타원체. 겉모습과 질량만(충돌 없음). 플랜지 z 둘레로 45도 돌려 긴 축(x')을 (1,1)/√2 에 둔다. -->
+                                            <frame quat="0.923880 0 0 0.382683">
+                                                <!-- 패드 몸체. 면 15mm 뒤의 두 경첩(긴 축/옆)으로 등에 맞춰 눕는다.
+                                                     고정식(2026-11-02)은 계획 각도 그대로 박혀 옆 모서리 한 칸만 닿았다 - 촉각 녹화(2026-11-03)에서
+                                                     24칸 중 0_3/2_3 만, 18% 는 0N 으로 끊기며 0~35N 을 오갔다.
+                                                     옛 짐벌(0.15 Nm/rad, +-40도)은 너무 물러 앙각이 -26 -> -43도로 꺾였다. 이제 2 Nm/rad, +-15도:
+                                                     모서리 30N(팔 11mm)이면 약 10도 눕는다. 감쇠 0.03 은 패드 관성(~1.3e-4) 기준 임계감쇠. -->
+                                                <body name="PAD_GIMBAL" pos="0 0 0.020">
+                                                    <joint name="pad_tilt_long" type="hinge" axis="0 1 0" limited="true" range="-0.26 0.26"
+                                                           stiffness="2" springref="0" damping="0.03" armature="0.0001"/>
+                                                    <joint name="pad_tilt_side" type="hinge" axis="1 0 0" limited="true" range="-0.26 0.26"
+                                                           stiffness="2" springref="0" damping="0.03" armature="0.0001"/>
+                                                    <geom name="palm_body" type="ellipsoid" size="0.032 0.022 0.012" pos="0 0 0.00200" density="3870"
+                                                          rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0"/>
+                                                    <body name="palm_cell_0_0" pos="0.02045 -0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                                        <joint name="palm_cell_0_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_0_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_0_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_0_1" pos="0.02045 -0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                                        <joint name="palm_cell_0_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_0_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_0_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_0_2" pos="0.02045 0.00382 0.00982" quat="0.994365 0 0.106014 0">
+                                                        <joint name="palm_cell_0_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_0_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_0_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_0_3" pos="0.02045 0.01147 0.00982" quat="0.994365 0 0.106014 0">
+                                                        <joint name="palm_cell_0_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_0_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_0_3" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_1_0" pos="0.01227 -0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                                        <joint name="palm_cell_1_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_1_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_1_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_1_1" pos="0.01227 -0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                                        <joint name="palm_cell_1_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_1_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_1_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_1_2" pos="0.01227 0.00382 0.01122" quat="0.997990 0 0.063377 0">
+                                                        <joint name="palm_cell_1_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_1_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_1_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_1_3" pos="0.01227 0.01147 0.01122" quat="0.997990 0 0.063377 0">
+                                                        <joint name="palm_cell_1_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_1_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_1_3" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_2_0" pos="0.00409 -0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                                        <joint name="palm_cell_2_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_2_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_2_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_2_1" pos="0.00409 -0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                                        <joint name="palm_cell_2_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_2_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_2_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_2_2" pos="0.00409 0.00382 0.01191" quat="0.999778 0 0.021088 0">
+                                                        <joint name="palm_cell_2_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_2_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_2_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_2_3" pos="0.00409 0.01147 0.01191" quat="0.999778 0 0.021088 0">
+                                                        <joint name="palm_cell_2_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_2_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_2_3" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_3_0" pos="-0.00409 -0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                                        <joint name="palm_cell_3_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_3_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_3_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_3_1" pos="-0.00409 -0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                                        <joint name="palm_cell_3_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_3_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_3_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_3_2" pos="-0.00409 0.00382 0.01191" quat="0.999778 0 -0.021088 0">
+                                                        <joint name="palm_cell_3_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_3_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_3_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_3_3" pos="-0.00409 0.01147 0.01191" quat="0.999778 0 -0.021088 0">
+                                                        <joint name="palm_cell_3_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_3_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_3_3" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_4_0" pos="-0.01227 -0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                                        <joint name="palm_cell_4_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_4_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_4_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_4_1" pos="-0.01227 -0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                                        <joint name="palm_cell_4_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_4_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_4_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_4_2" pos="-0.01227 0.00382 0.01122" quat="0.997990 0 -0.063377 0">
+                                                        <joint name="palm_cell_4_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_4_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_4_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_4_3" pos="-0.01227 0.01147 0.01122" quat="0.997990 0 -0.063377 0">
+                                                        <joint name="palm_cell_4_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_4_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_4_3" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_5_0" pos="-0.02045 -0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                                        <joint name="palm_cell_5_0" class="cue_cell"/>
+                                                        <geom name="palm_pad_5_0" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_5_0" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_5_1" pos="-0.02045 -0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                                        <joint name="palm_cell_5_1" class="cue_cell"/>
+                                                        <geom name="palm_pad_5_1" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_5_1" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_5_2" pos="-0.02045 0.00382 0.00982" quat="0.994365 0 -0.106014 0">
+                                                        <joint name="palm_cell_5_2" class="cue_cell"/>
+                                                        <geom name="palm_pad_5_2" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_5_2" class="cue_taxel"/>
+                                                    </body>
+                                                    <body name="palm_cell_5_3" pos="-0.02045 0.01147 0.00982" quat="0.994365 0 -0.106014 0">
+                                                        <joint name="palm_cell_5_3" class="cue_cell"/>
+                                                        <geom name="palm_pad_5_3" class="cue_taxel_pad"/>
+                                                        <site name="palm_taxel_5_3" class="cue_taxel"/>
+                                                    </body>
+                                                </body>
+                                            </frame>
+                                        </body>
+                                        <!-- 접촉점: 손바닥 면 한가운데. 데카르트 제어가 끌고 가는 프레임이다. -->
+                                        <site name="probe_tip" pos="0 0 0.220" size="0.004" rgba="1 0 0 1"/>
+                                        <!-- 손목 카메라. gen3 쪽(GEN3_URDF_V12.xml)과 같은 이름/화각이라
+                                             CameraPosePlugin(이름이 "wrist_cam"으로 박혀 있다)과 뷰어를
+                                             그대로 쓴다.
+
+                                             MuJoCo 카메라는 -Z가 보는 방향이다. 프로브가 +z로 뻗으므로
+                                             카메라 z축을 -z로 돌려야 프로브 방향을 본다:
+                                             xyaxes="0 1 0  1 0 0" -> z = x cross y = (0,0,-1).
+
+                                             프로브 대(stem) 옆에 붙인다. 축에서 45mm, 플랜지보다 45mm 앞 - 대가
+                                             0~50mm 구간이므로 그 중간 높이다.
+
+                                             시선은 프로브 축과 정확히 평행이다(기울기 0). 플랜지가 보는 방향을
+                                             그대로 봐야 화면이 안 비틀린다. 대신 지름 70mm 공이 화면 아래쪽을
+                                             제법 먹는다 - 공을 화면에서 빼려면 카메라를 공 옆(z=85mm)까지
+                                             내보내야 하는데, 그건 위치가 너무 앞으로 나간다.
+
+                                             +x쪽(프로브 위)에 단다.
+
+                                             장착 방위(pos 의 x,y)와 xyaxes 에 45도가 섞여 있는 이유: 컨트롤러의 홈 자세
+                                             (panda_husky_hqp.cpp 의 q_ref_)가 손목 롤 joint7 = -45도라, 축을
+                                             그대로 두면 그 45도가 화면에 그대로 실려 이미지가 비스듬히 돌아간다.
+                                             여기서 미리 +45도 돌려놓으면 홈에서 화면 "위"가 로봇 정면(+x)을,
+                                             "오른쪽"이 -y를 향한다. 장착 자리도 같은 45도만큼 프로브 축 둘레로
+                                             돌렸다 - 안 돌리면 카메라 몸통이 월드축에서 45도 기운 대각선으로 걸려
+                                             화면상 비스듬해 보인다. 축에서의 거리는 80mm - 손바닥(9x10cm)이 대각선
+                                             방향으로 66mm 까지 차서, 55mm 이던 자리는 손등이 화면을 통째로 막는다. 홈에서 팔은 바닥을 수직으로 내려다보므로
+                                             수평선이 아니라 이 축 정렬이 "똑바로"의 기준이다.
+
+                                             주의: 상쇄는 홈의 joint7 값 기준이다. 손목을 돌리면 그만큼 화면도
+                                             같이 돈다 - 카메라가 마지막 롤 축에 물려 있는 한 피할 수 없다. -->
+                                        <camera name="wrist_cam" mode="fixed" resolution="848 480" fovy="58"
+                                                pos="0.0566 0.0566 0.045" xyaxes="-0.7071 0.7071 0 0.7071 0.7071 0"/>
+                                           <!-- 카메라 몸통. 렌즈면(메시 z=0)을 카메라 위치에 맞추고 뒤로 26mm 뻗는다.
+                                             겉모습 전용이다(class viz, 충돌 없음).
+
+                                             MuJoCo 가 메시를 주축으로 정렬해 버려서(mesh_quat) 파일 축을 그대로
+                                             믿으면 안 된다 - 방향은 24가지를 다 컴파일해 재서 골랐다. 원점이
+                                             몸통 한가운데라 뒤로 14mm 물려 앞면이 렌즈 자리에 오게 한다. -->
+                                        <geom class="viz" type="mesh" mesh="d435" rgba="0.38 0.40 0.44 1"
+                                              pos="0.0566 0.0566 0.031" xyaxes="0.7071 -0.7071 0 0.7071 0.7071 0"/>
                                     </body>
 		                        </body>
 		                    </body>
@@ -124,7 +396,37 @@
         <motor name="panda_joint5_Motor" joint="panda_joint5"/>
         <motor name="panda_joint6_Motor" joint="panda_joint6"/>
         <motor name="panda_joint7_Motor" joint="panda_joint7"/>
-        <motor name="panda_finger_joint1_Motor" joint="panda_finger_joint1"/>
-        <motor name="panda_finger_joint2_Motor" joint="panda_finger_joint2"/>      
     </actuator>
+
+    <!-- 프로브 힘/토크 센서 (gen3 와 같은 이름, ForceSignalsPlugin). 촉진의 힘 입력.
+         토크 잔차 Fext 는 관절 마찰/감쇠가 10~22N 섞여 쓸 수 없었다. 실기는 판다 외력 추정이 대신한다. -->
+    <sensor>
+        <force name="probe_force" site="probe_tip"/>
+        <torque name="probe_torque" site="probe_tip"/>
+        <!-- 패드 촉각 칸 6x4(uSPa 46). palm_touch_<행>_<열>, 행 0 이 긴 축 +x' 끝. -->
+        <touch name="palm_touch_0_0" site="palm_taxel_0_0"/>
+        <touch name="palm_touch_0_1" site="palm_taxel_0_1"/>
+        <touch name="palm_touch_0_2" site="palm_taxel_0_2"/>
+        <touch name="palm_touch_0_3" site="palm_taxel_0_3"/>
+        <touch name="palm_touch_1_0" site="palm_taxel_1_0"/>
+        <touch name="palm_touch_1_1" site="palm_taxel_1_1"/>
+        <touch name="palm_touch_1_2" site="palm_taxel_1_2"/>
+        <touch name="palm_touch_1_3" site="palm_taxel_1_3"/>
+        <touch name="palm_touch_2_0" site="palm_taxel_2_0"/>
+        <touch name="palm_touch_2_1" site="palm_taxel_2_1"/>
+        <touch name="palm_touch_2_2" site="palm_taxel_2_2"/>
+        <touch name="palm_touch_2_3" site="palm_taxel_2_3"/>
+        <touch name="palm_touch_3_0" site="palm_taxel_3_0"/>
+        <touch name="palm_touch_3_1" site="palm_taxel_3_1"/>
+        <touch name="palm_touch_3_2" site="palm_taxel_3_2"/>
+        <touch name="palm_touch_3_3" site="palm_taxel_3_3"/>
+        <touch name="palm_touch_4_0" site="palm_taxel_4_0"/>
+        <touch name="palm_touch_4_1" site="palm_taxel_4_1"/>
+        <touch name="palm_touch_4_2" site="palm_taxel_4_2"/>
+        <touch name="palm_touch_4_3" site="palm_taxel_4_3"/>
+        <touch name="palm_touch_5_0" site="palm_taxel_5_0"/>
+        <touch name="palm_touch_5_1" site="palm_taxel_5_1"/>
+        <touch name="palm_touch_5_2" site="palm_taxel_5_2"/>
+        <touch name="palm_touch_5_3" site="palm_taxel_5_3"/>
+    </sensor>
 </mujoco>

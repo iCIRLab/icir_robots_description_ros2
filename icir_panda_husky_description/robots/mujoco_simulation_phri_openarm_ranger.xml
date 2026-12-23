@@ -1,0 +1,18 @@
+<mujoco model="openarm_ranger_field">
+	<!-- OpenArm 2.0 양팔 + AgileX Ranger Mini 3.0 (robot:=openarm_ranger, 기본). 모델은 utility/make_openarm_ranger.py 가 굽는다. -->
+	<include file="../robots/openarm_ranger.xml"/>
+	<!-- 랫풀다운 하는 사람. 관절 153개가 달린 SMPL-X 몸이고,
+	     icir_tutorial_pinocchio 의 person_motion_plugin 이 매 스텝 qpos 를 써넣어
+	     동작을 재생한다(물리로 세우지 않는다 - 그러려면 전신 균형 제어기가 필요하다).
+
+	     이 파일과 ../meshes/smplx_humanoid/ 는 git 에 없다. make_smplx_humanoid.py 가
+	     icir_gen3_description 쪽에 구워둔 것을 이 패키지의 CMakeLists 가 빌드 때
+	     share 로 복사해 온다. MuJoCo 는 메시 경로를 "메인 씬 파일이 있는 디렉터리"
+	     기준으로 풀기 때문에, 사람만 다른 패키지에서 include 하면 메시를 못 찾는다.
+
+	     사람은 발이 바닥(z=-0.25)에 닿게 서야 하는데 자세 표는 바닥 z=0 기준으로
+	     구워져 있다. 그 차이는 씬이 아니라 런치의 root_offset 파라미터가 맞춘다
+	     - 플러그인이 매 스텝 루트 위치를 표에서 덮어쓰므로 여기 pos 는 무의미하다. -->
+	<include file="smplx_humanoid.xml"/>
+	<include file="phri_world.xml"/>
+</mujoco>

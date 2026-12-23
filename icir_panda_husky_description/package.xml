@@ -13,6 +13,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <!-- 기존 ROS1 package.xml의 run_depend를 1:1 미러링 (구성 그대로 유지) -->
+  <build_depend>realsense2_description</build_depend>
   <exec_depend>realsense2_description</exec_depend>
   <exec_depend>urdf</exec_depend>
   <exec_depend>xacro</exec_depend>
@@ -22,6 +23,10 @@
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>icir_panda_description</exec_depend>
   <exec_depend>icir_robotiq_2f_85_description</exec_depend>
+
+  <!-- 랫풀다운 하는 SMPL-X 사람. 씬이 include 하는 MJCF/메시를 이 패키지가 빌드 때
+       복사해 온다 (CMakeLists 참고) -->
+  <build_depend>icir_gen3_description</build_depend>
 
   <!-- view_robot.launch.py (뷰어) 실행 의존 -->
   <exec_depend>joint_state_publisher</exec_depend>

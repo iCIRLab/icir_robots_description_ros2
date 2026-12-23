@@ -512,80 +512,41 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
     <child link="panda_link8"/>
     <axis xyz="0 0 0"/>
   </joint>
-  <joint name="panda_hand_joint" type="fixed">
+  <!-- 촉진 끝단(대 + 촉진 패드). 두손가락 그리퍼를 떼고 그 자리에 붙였다(씬 쪽은
+       husky_panda_hand.xml). 촉진은 물건을 쥐지 않는다.
+
+       질량과 관성은 MJCF(husky_panda_hand.xml)의 대(0.15m, 67.9g) + 촉진 패드(uSPa 46 기준, 머리 위로 50도 꺾임, 짐벌은 쉬는 자세)를
+       합성한 값이다(2026-10-27) - 254.6g, 무게중심은 플랜지 기준 (-4.7, -4.7, 170)mm. 손목 카메라는 넣지 않았다. 컨트롤러가 이 모델로 역동역학을
+       풀기 때문에 0으로 두면 안 된다. 겉모습(visual/collision)은 아직 옛 공 프로브다. -->
+  <joint name="panda_probe_joint" type="fixed">
     <parent link="panda_link8"/>
-    <child link="panda_hand"/>
-    <origin rpy="0 0 -0.785398163397" xyz="0.0 0 0"/>
+    <child link="panda_probe"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
   </joint>
-  <link name="panda_hand">
+  <link name="panda_probe">
     <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
       <geometry>
-        <mesh filename="package://icir_panda_description/meshes/visual/hand.dae"/>
+        <cylinder length="0.05" radius="0.012"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.085"/>
+      <geometry>
+        <sphere radius="0.035"/>
       </geometry>
     </visual>
     <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.085"/>
       <geometry>
-        <mesh filename="package://icir_panda_description/meshes/collision/hand.stl"/>
+        <sphere radius="0.035"/>
       </geometry>
     </collision>
     <inertial>
-      <origin rpy="0 0 0" xyz="0 0.0015244 0.0275912"/>
-      <mass value="0.73"/>
-      <inertia ixx="0.00278560230025" ixy="0.0" ixz="0.0" iyy="0.000400033405336" iyz="0.0" izz="0.00256378041832"/>
+      <origin rpy="0 0 0" xyz="-0.0047 -0.0047 0.170"/>
+      <mass value="0.2546"/>
+      <inertia ixx="1.051e-03" ixy="-3.017e-06" ixz="5.340e-05" iyy="1.051e-03" iyz="5.340e-05" izz="4.339e-05"/>
     </inertial>
   </link>
-  <link name="panda_leftfinger">
-    <visual>
-      <geometry>
-        <mesh filename="package://icir_panda_description/meshes/visual/finger.dae"/>
-      </geometry>
-    </visual>
-    <collision>
-      <geometry>
-        <mesh filename="package://icir_panda_description/meshes/collision/finger.stl"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <origin rpy="0 0 0" xyz="0 0.0145644 0.0227941"/>
-      <mass value="0.1"/>
-      <inertia ixx="3.01220925051e-05" ixy="0.0" ixz="0.0" iyy="2.95873808038e-05" iyz="0.0" izz="6.95125211657e-06"/>
-    </inertial>
-  </link>
-  <link name="panda_rightfinger">
-    <visual>
-      <origin rpy="0 0 3.14159265359" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://icir_panda_description/meshes/visual/finger.dae"/>
-      </geometry>
-    </visual>
-    <collision>
-      <origin rpy="0 0 3.14159265359" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://icir_panda_description/meshes/collision/finger.stl"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <origin rpy="0 0 3.141592653589793" xyz="0 -0.0145644 0.0227941"/>
-      <mass value="0.1"/>
-      <inertia ixx="3.01220925051e-05" ixy="0.0" ixz="0.0" iyy="2.95873808038e-05" iyz="0.0" izz="6.95125211657e-06"/>
-    </inertial>
-  </link>
-  <joint name="panda_finger_joint1" type="fixed">
-    <parent link="panda_hand"/>
-    <child link="panda_leftfinger"/>
-    <origin rpy="0 0 0" xyz="0 0 0.0584"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="20" lower="0.0" upper="0.04" velocity="0.2"/>
-    <dynamics damping="500.0" friction="0.0"/>
-  </joint>
-  <joint name="panda_finger_joint2" type="fixed">
-    <parent link="panda_hand"/>
-    <child link="panda_rightfinger"/>
-    <origin rpy="0 0 0" xyz="0 0 0.0584"/>
-    <axis xyz="0 -1 0"/>
-    <limit effort="20" lower="0.0" upper="0.04" velocity="0.2"/>
-    <dynamics damping="500.0" friction="0.0"/>
-    <mimic joint="panda_finger_joint1"/>
-  </joint>
 </robot>
 

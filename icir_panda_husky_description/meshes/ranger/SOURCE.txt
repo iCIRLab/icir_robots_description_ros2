@@ -1,0 +1,2 @@
+AgileX Robotics ugv_gazebo_sim (49e93b4) ranger_mini_v3/meshes 의 .dae 를 STL 로 변환했다.
+BSD, https://github.com/agilexrobotics/ugv_gazebo_sim
